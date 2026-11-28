@@ -1,4 +1,4 @@
-"""Draw the cover picture for each publication tile (assets/covers/<slug>.svg).
+"""Draw the cover picture for each tile on the site (assets/covers/<slug>.svg).
 
 Original abstract artwork, one motif per publication; no logos. Run once, or again after
 changing a motif:  python3 scripts/make_covers.py
@@ -130,9 +130,108 @@ def newsletter():
     return svg("#2f4a3c", body)
 
 
+def ieee():
+    """Circuit traces running between pads."""
+    random.seed(21)
+    out = []
+    for i in range(9):
+        y = 50 + i * 44
+        x1, x2 = random.randint(40, 260), random.randint(520, 760)
+        bend = random.randint(300, 480)
+        y2 = y + random.choice([-44, 0, 44])
+        out.append(f'<path d="M{x1} {y} H{bend} L{bend + 40} {y2} H{x2}" fill="none" stroke="#9fd0f5" '
+                   f'stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>')
+        out.append(f'<circle cx="{x1}" cy="{y}" r="9" fill="#f4c95d"/><circle cx="{x2}" cy="{y2}" r="9" fill="#ffffff"/>')
+    out.append('<rect x="340" y="170" width="120" height="110" rx="12" fill="#0d2740" stroke="#9fd0f5" stroke-width="5"/>'
+               '<rect x="368" y="198" width="64" height="54" rx="6" fill="#f4c95d"/>')
+    return svg("#12395c", "".join(out))
+
+
+def iet_wiley():
+    """An open journal."""
+    out = ['<path d="M400 96 C330 70 230 70 150 92 V366 C230 344 330 344 400 370 Z" fill="#fbf6ea"/>',
+           '<path d="M400 96 C470 70 570 70 650 92 V366 C570 344 470 344 400 370 Z" fill="#f1e6cf"/>',
+           '<line x1="400" y1="96" x2="400" y2="370" stroke="#1f5b57" stroke-width="5"/>']
+    for i in range(7):
+        y = 138 + i * 28
+        out.append(f'<rect x="190" y="{y}" width="{170 - (i % 3) * 22}" height="8" rx="4" fill="#1f5b57" opacity=".55"/>')
+        out.append(f'<rect x="440" y="{y}" width="{170 - ((i + 1) % 3) * 22}" height="8" rx="4" fill="#1f5b57" opacity=".55"/>')
+    out.append('<rect x="440" y="138" width="150" height="8" rx="4" fill="#9a6b12"/>')
+    return svg("#1f5b57", "".join(out))
+
+
+def conferences():
+    """Rows of seats facing a lit stage."""
+    out = ['<path d="M130 120 Q400 20 670 120 V150 H130 Z" fill="#f4c95d"/>']
+    for r in range(6):
+        n = 9 + r
+        for c in range(n):
+            x = 400 + (c - (n - 1) / 2) * (52 + r * 1.5)
+            y = 200 + r * 40
+            out.append(f'<circle cx="{x:.0f}" cy="{y}" r="{11 + r * 0.8:.1f}" fill="#f6dccd" opacity="{0.45 + r * 0.09:.2f}"/>')
+    return svg("#7a3421", "".join(out))
+
+
+def preprints():
+    """A stack of working papers."""
+    out = []
+    for i, (dx, rot) in enumerate([(-36, -7), (10, 4), (-6, -2)]):
+        out.append(f'<g transform="translate({dx} {i * 6}) rotate({rot} 400 225)"><rect x="270" y="70" width="260" height="320" rx="8" '
+                   f'fill="{["#e4d8bf", "#efe6d2", "#fbf7ec"][i]}" stroke="#18201d" stroke-opacity=".18" stroke-width="2"/>'
+                   + ("".join(f'<rect x="300" y="{112 + k * 30}" width="{200 - (k % 3) * 34}" height="9" rx="4.5" fill="#18201d" opacity=".5"/>'
+                              for k in range(8)) if i == 2 else "") + "</g>")
+    out.append('<rect x="294" y="106" width="150" height="14" rx="7" fill="#9a6b12" transform="rotate(-2 400 225)"/>')
+    return svg("#cdbf9f", "".join(out))
+
+
+def speaking():
+    """Sound spreading from one voice."""
+    out = [f'<circle cx="170" cy="225" r="{40 + i * 62}" fill="none" stroke="#e8f3ec" stroke-width="{7 - i * 0.6:.1f}" '
+           f'opacity="{0.9 - i * 0.11:.2f}"/>' for i in range(8)]
+    out.append('<circle cx="170" cy="225" r="28" fill="#f4c95d"/>')
+    return svg("#234a3b", "".join(out))
+
+
+def peer_review():
+    """A manuscript with marks in the margin."""
+    out = ['<rect x="230" y="50" width="340" height="350" rx="10" fill="#fbf7ec"/>']
+    for k in range(9):
+        y = 92 + k * 32
+        out.append(f'<rect x="300" y="{y}" width="{230 - (k % 4) * 30}" height="9" rx="4.5" fill="#18201d" opacity=".45"/>')
+    for y, kind in [(88, "check"), (184, "mark"), (280, "check")]:
+        if kind == "check":
+            out.append(f'<path d="M252 {y + 8} l9 10 l18 -22" fill="none" stroke="#2f6b45" stroke-width="5" '
+                       'stroke-linecap="round" stroke-linejoin="round"/>')
+        else:
+            out.append(f'<path d="M254 {y} q10 14 0 28" fill="none" stroke="#c2552d" stroke-width="5" stroke-linecap="round"/>'
+                       f'<rect x="300" y="{y + 4}" width="170" height="9" rx="4.5" fill="#c2552d" opacity=".8"/>')
+    return svg("#55633a", "".join(out))
+
+
+def judging():
+    """Score bars, one above the rest."""
+    bars = [(150, 150), (270, 230), (390, 300), (510, 190), (630, 120)]
+    out = [f'<rect x="{x - 40}" y="{390 - h}" width="80" height="{h}" rx="10" fill="{"#f4c95d" if h == 300 else "#3a4743"}"/>'
+           for x, h in bars]
+    out.append('<path d="M390 14 l11 23 l25 3 l-18 17 l5 25 l-23 -12 l-23 12 l5 -25 l-18 -17 l25 -3 z" fill="#f4c95d"/>')
+    return svg("#18201d", "".join(out))
+
+
+def memberships():
+    """A seal with ribbons."""
+    pts = " ".join(f"{400 + (118 if i % 2 else 100) * math.cos(math.radians(i * 15)):.1f},"
+                   f"{200 + (118 if i % 2 else 100) * math.sin(math.radians(i * 15)):.1f}" for i in range(24))
+    body = ('<path d="M352 280 L322 420 L372 388 L400 430 Z" fill="#b98a2e"/><path d="M448 280 L478 420 L428 388 L400 430 Z" fill="#9a6b12"/>'
+            f'<polygon points="{pts}" fill="#f4c95d"/><circle cx="400" cy="200" r="74" fill="none" stroke="#1d3a5f" stroke-width="6"/>'
+            '<path d="M366 200 l24 26 l46 -54" fill="none" stroke="#1d3a5f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg("#1d3a5f", body)
+
+
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
           "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "dzone": dzone,
-          "newsletter": newsletter}
+          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "conferences": conferences,
+          "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
+          "memberships": memberships}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

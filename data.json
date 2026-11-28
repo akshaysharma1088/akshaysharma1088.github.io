@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile.",
+  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile. `collections` are the picture tiles in the Research and Community sections; each has its own page (research/<slug>.html or community/<slug>.html) made of `groups`. A group pulls its rows from the cards named in `from` (optionally filtered by `match` on the item title or `match_note` on its note), or lists its own `rows`.",
   "runlog": [
     {
       "date": "Nov 2026",
@@ -593,5 +593,275 @@
     "Neo4j",
     "Ab Initio modernization",
     "LLM agents"
+  ],
+  "collections": [
+    {
+      "section": "research",
+      "slug": "ieee",
+      "name": "IEEE",
+      "kicker": "Papers · Reviews · Membership",
+      "blurb": "Conference papers, peer review for IEEE journals, and Senior Membership.",
+      "groups": [
+        {
+          "title": "Conference papers",
+          "from": [
+            [
+              "research_cards",
+              "IEEE CCWC 2027"
+            ]
+          ]
+        },
+        {
+          "title": "Peer review",
+          "from": [
+            [
+              "service_cards",
+              "IEEE Access"
+            ],
+            [
+              "service_cards",
+              "IEEE IT Professional"
+            ]
+          ]
+        },
+        {
+          "title": "Membership",
+          "from": [
+            [
+              "service_cards",
+              "IEEE and IET"
+            ]
+          ],
+          "match": "IEEE",
+          "tag": "Member"
+        }
+      ]
+    },
+    {
+      "section": "research",
+      "slug": "iet-wiley",
+      "name": "IET and Wiley",
+      "kicker": "Journal article · Reviews · Membership",
+      "blurb": "A journal article in IET Software, peer review for a Wiley journal, and IET membership.",
+      "groups": [
+        {
+          "title": "Journal articles",
+          "from": [
+            [
+              "research_cards",
+              "IET Software"
+            ]
+          ]
+        },
+        {
+          "title": "Peer review",
+          "from": [
+            [
+              "service_cards",
+              "Systems Research and Behavioral Science"
+            ]
+          ]
+        },
+        {
+          "title": "Membership",
+          "from": [
+            [
+              "service_cards",
+              "IEEE and IET"
+            ]
+          ],
+          "match": "IET",
+          "tag": "Member"
+        }
+      ]
+    },
+    {
+      "section": "research",
+      "slug": "conferences",
+      "name": "Other conferences",
+      "kicker": "Co-authored papers",
+      "blurb": "Co-authored papers accepted at ISASF 2026 and IIPEM 2026.",
+      "groups": [
+        {
+          "title": "Conference papers",
+          "from": [
+            [
+              "research_cards",
+              "ISASF 2026"
+            ],
+            [
+              "research_cards",
+              "IIPEM 2026"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "section": "research",
+      "slug": "preprints",
+      "name": "Preprints",
+      "kicker": "SSRN · ResearchGate",
+      "blurb": "Nine working papers on AI agents, data platforms and credit risk.",
+      "groups": [
+        {
+          "title": "On SSRN",
+          "from": [
+            [
+              "research_cards",
+              "Preprints"
+            ]
+          ],
+          "match_note": "SSRN"
+        },
+        {
+          "title": "On ResearchGate",
+          "from": [
+            [
+              "research_cards",
+              "Preprints"
+            ]
+          ],
+          "match_note": "ResearchGate"
+        }
+      ]
+    },
+    {
+      "section": "community",
+      "slug": "speaking",
+      "name": "Speaking",
+      "kicker": "Keynote · Talks · Workshops",
+      "blurb": "An invited keynote, conference talks, and earlier industry workshops.",
+      "groups": [
+        {
+          "title": "Keynotes and conference talks",
+          "from": [
+            [
+              "speaking_cards",
+              "TAIMMA 2027"
+            ],
+            [
+              "speaking_cards",
+              "Conf42 Chaos Engineering 2026"
+            ]
+          ]
+        },
+        {
+          "title": "Earlier talks and workshops",
+          "from": [
+            [
+              "speaking_cards",
+              "Earlier talks and workshops"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "section": "community",
+      "slug": "peer-review",
+      "name": "Peer review",
+      "kicker": "Journals · Conferences",
+      "blurb": "Reviewing for IEEE and Wiley journals and a conference program committee.",
+      "groups": [
+        {
+          "title": "Journals and magazines",
+          "from": [
+            [
+              "service_cards",
+              "IEEE Access"
+            ],
+            [
+              "service_cards",
+              "IEEE IT Professional"
+            ],
+            [
+              "service_cards",
+              "Systems Research and Behavioral Science"
+            ]
+          ]
+        },
+        {
+          "title": "Conferences",
+          "from": [
+            [
+              "service_cards",
+              "TAIMMA 2027"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "section": "community",
+      "slug": "judging",
+      "name": "Judging and mentoring",
+      "kicker": "Hackathons · Mentoring",
+      "blurb": "Six hackathons judged, and mentoring for student builders.",
+      "groups": [
+        {
+          "title": "Hackathons judged",
+          "rows": [
+            {
+              "title": "RevolutionUC",
+              "tag": "Judge"
+            },
+            {
+              "title": "LA Hacks",
+              "tag": "Judge"
+            },
+            {
+              "title": "FinBilim",
+              "tag": "Judge"
+            },
+            {
+              "title": "Three more hackathons",
+              "tag": "Judge",
+              "meta": "Six judged in total"
+            }
+          ],
+          "count": 6
+        },
+        {
+          "title": "Mentoring",
+          "from": [
+            [
+              "service_cards",
+              "Judge and mentor"
+            ]
+          ],
+          "tag": "Mentor"
+        }
+      ]
+    },
+    {
+      "section": "community",
+      "slug": "memberships",
+      "name": "Memberships and recognition",
+      "kicker": "IEEE · IET · Registered design",
+      "blurb": "Professional bodies and a UK registered design.",
+      "groups": [
+        {
+          "title": "Professional bodies",
+          "from": [
+            [
+              "service_cards",
+              "IEEE and IET"
+            ]
+          ],
+          "tag": "Member"
+        },
+        {
+          "title": "Recognition",
+          "from": [
+            [
+              "service_cards",
+              "UK Registered Design"
+            ]
+          ],
+          "tag": "Registered"
+        }
+      ]
+    }
   ]
 }
