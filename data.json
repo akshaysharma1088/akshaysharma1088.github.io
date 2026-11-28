@@ -302,9 +302,14 @@
       "kind": "Publication",
       "name": "Dev Genius",
       "url": "https://medium.com/dev-genius",
-      "meta": "2 articles · Developer publication on Medium",
+      "meta": "3 articles · Developer publication on Medium",
       "status": "Published",
       "items": [
+        {
+          "title": "Why Your Data Platform Keeps Breaking, and Why the Fix Isn't Another Tool",
+          "url": "https://medium.com/dev-genius/why-your-data-platform-keeps-breaking-and-why-the-fix-isnt-another-tool-c915c16c8b31",
+          "note": "Jun 2026"
+        },
         {
           "title": "Snowpark: The Game Changer for Data Engineers and Data Scientists",
           "url": "https://medium.com/dev-genius/snowpark-the-game-changer-for-data-engineers-and-data-scientists-839a1d19f809",
