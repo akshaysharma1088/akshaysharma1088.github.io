@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile. `collections` are the picture tiles in the Research and Community sections; each has its own page (research/<slug>.html or community/<slug>.html) made of `groups`. A group pulls its rows from the cards named in `from` (optionally filtered by `match` on the item title or `match_note` on its note), or lists its own `rows`.",
+  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile. `collections` are the picture tiles in the Research and Community sections; each has its own page (research/<slug>.html or community/<slug>.html) made of `groups`. A group pulls its rows from the cards named in `from` (optionally filtered by `match` on the item title or `match_note` on its note), or lists its own `rows`. Each entry in `benchmarks` has a `category` (tool, benchmark or code) that decides its group on research/open-source.html.",
   "runlog": [
     {
       "date": "Nov 2026",
@@ -85,7 +85,7 @@
     {
       "kind": "Conference",
       "name": "ISASF 2026",
-      "meta": "Co-authored paper",
+      "meta": "IEEE conference · Co-authored paper",
       "status": "Accepted",
       "items": [
         {
@@ -100,7 +100,7 @@
     {
       "kind": "Conference",
       "name": "IIPEM 2026",
-      "meta": "Co-authored paper",
+      "meta": "IEEE conference · Co-authored paper",
       "status": "Accepted",
       "items": [
         {
@@ -175,53 +175,74 @@
       "repo": "akshaysharma1088/dataranger",
       "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
-      "pypi": "dataranger"
+      "pypi": "dataranger",
+      "category": "tool"
     },
     {
       "name": "pipeverify",
       "repo": "akshaysharma1088/pipeverify",
       "summary": "Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt and Snowflake sources, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23542277",
-      "pypi": "pipeverify"
+      "pypi": "pipeverify",
+      "category": "tool"
     },
     {
       "name": "dbt-dataranger",
       "repo": "akshaysharma1088/dbt-dataranger",
-      "summary": "dbt package that reconciles a model with the raw table it was built from, day by day."
+      "summary": "dbt package that reconciles a model with the raw table it was built from, day by day.",
+      "category": "tool"
     },
     {
       "name": "ETL-TransBench",
       "repo": "akshaysharma1088/etl-transbench",
       "summary": "32 legacy ETL translation tasks with executable oracles.",
-      "doi": "10.5281/zenodo.23307741"
+      "doi": "10.5281/zenodo.23307741",
+      "category": "benchmark"
     },
     {
       "name": "PipeMend",
       "repo": "akshaysharma1088/pipemend",
       "summary": "64 broken pipelines graded on whether the data is right afterwards.",
-      "doi": "10.5281/zenodo.23510784"
+      "doi": "10.5281/zenodo.23510784",
+      "category": "benchmark"
     },
     {
       "name": "Lakehouse governance bench",
       "repo": "akshaysharma1088/lakehouse-governance-bench",
-      "summary": "Reproducible governance checks for Snowflake lakehouses."
+      "summary": "Reproducible governance checks for Snowflake lakehouses.",
+      "category": "benchmark"
+    },
+    {
+      "name": "Governed KG retrieval",
+      "repo": "akshaysharma1088/governed-kg-retrieval",
+      "summary": "Benchmark and code for scoping knowledge-graph retrieval by bounded contexts or graph communities, with role-based authorization. Companion to the IEEE CCWC 2027 paper.",
+      "category": "benchmark"
+    },
+    {
+      "name": "BIRD-Route",
+      "repo": "akshaysharma1088/bird-route-benchmark",
+      "summary": "A two-regime sentiment benchmark with a dual negative-control audit and uncertainty-aware routing across lexicons, fine-tuned transformers and prompted LLMs.",
+      "category": "benchmark"
     },
     {
       "name": "EDMD framework",
       "repo": "akshaysharma1088/EDMD-Framework",
       "summary": "Event-driven medallion pipelines for credit risk features.",
-      "doi": "10.5281/zenodo.23548441"
+      "doi": "10.5281/zenodo.23548441",
+      "category": "code"
     },
     {
       "name": "Credit line determination",
       "repo": "akshaysharma1088/Credit_Line_Determination",
       "summary": "Risk-constrained, explainable credit line increase models.",
-      "doi": "10.5281/zenodo.23710023"
+      "doi": "10.5281/zenodo.23710023",
+      "category": "code"
     },
     {
       "name": "FraudRAG",
       "repo": "akshaysharma1088/fraudrag",
-      "summary": "Research prototype for evidence-grounded financial document checks."
+      "summary": "Research prototype for evidence-grounded financial document checks.",
+      "category": "code"
     }
   ],
   "outlet_cards": [
@@ -600,7 +621,7 @@
       "slug": "ieee",
       "name": "IEEE",
       "kicker": "Papers · Reviews · Membership",
-      "blurb": "Conference papers, peer review for IEEE journals, and Senior Membership.",
+      "blurb": "Papers at three IEEE conferences, peer review for IEEE journals, and Senior Membership.",
       "groups": [
         {
           "title": "Conference papers",
@@ -608,6 +629,14 @@
             [
               "research_cards",
               "IEEE CCWC 2027"
+            ],
+            [
+              "research_cards",
+              "ISASF 2026"
+            ],
+            [
+              "research_cards",
+              "IIPEM 2026"
             ]
           ]
         },
@@ -672,28 +701,6 @@
           ],
           "match": "IET",
           "tag": "Member"
-        }
-      ]
-    },
-    {
-      "section": "research",
-      "slug": "conferences",
-      "name": "Other conferences",
-      "kicker": "Co-authored papers",
-      "blurb": "Co-authored papers accepted at ISASF 2026 and IIPEM 2026.",
-      "groups": [
-        {
-          "title": "Conference papers",
-          "from": [
-            [
-              "research_cards",
-              "ISASF 2026"
-            ],
-            [
-              "research_cards",
-              "IIPEM 2026"
-            ]
-          ]
         }
       ]
     },
@@ -860,6 +867,30 @@
             ]
           ],
           "tag": "Registered"
+        }
+      ]
+    },
+    {
+      "section": "research",
+      "slug": "open-source",
+      "name": "Open source",
+      "kicker": "Tools · Benchmarks · Code",
+      "blurb": "DataRanger, pipeverify and the benchmarks and research code behind the papers.",
+      "groups": [
+        {
+          "title": "Open-source tools",
+          "projects": "tool",
+          "intro": "Installable tools for data teams, on PyPI and dbt."
+        },
+        {
+          "title": "Benchmarks",
+          "projects": "benchmark",
+          "intro": "Public tasks with executable checks, so results can be reproduced."
+        },
+        {
+          "title": "Research code",
+          "projects": "code",
+          "intro": "Code that accompanies the papers and preprints."
         }
       ]
     }

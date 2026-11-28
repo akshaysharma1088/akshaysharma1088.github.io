@@ -160,18 +160,6 @@ def iet_wiley():
     return svg("#1f5b57", "".join(out))
 
 
-def conferences():
-    """Rows of seats facing a lit stage."""
-    out = ['<path d="M130 120 Q400 20 670 120 V150 H130 Z" fill="#f4c95d"/>']
-    for r in range(6):
-        n = 9 + r
-        for c in range(n):
-            x = 400 + (c - (n - 1) / 2) * (52 + r * 1.5)
-            y = 200 + r * 40
-            out.append(f'<circle cx="{x:.0f}" cy="{y}" r="{11 + r * 0.8:.1f}" fill="#f6dccd" opacity="{0.45 + r * 0.09:.2f}"/>')
-    return svg("#7a3421", "".join(out))
-
-
 def preprints():
     """A stack of working papers."""
     out = []
@@ -227,11 +215,27 @@ def memberships():
     return svg("#1d3a5f", body)
 
 
+def open_source():
+    """A commit graph: branches leave the main line and merge back."""
+    main_y, xs = 250, [90, 190, 290, 390, 490, 590, 700]
+    out = [f'<line x1="60" y1="{main_y}" x2="740" y2="{main_y}" stroke="#7cc49a" stroke-width="7" stroke-linecap="round"/>']
+    for x1, x2, y, col in [(190, 390, 150, "#f4c95d"), (290, 590, 350, "#9fd0f5"), (490, 700, 130, "#f4c95d")]:
+        out.append(f'<path d="M{x1} {main_y} C{x1 + 40} {main_y} {x1 + 30} {y} {x1 + 80} {y} H{x2 - 80} C{x2 - 30} {y} {x2 - 40} {main_y} {x2} {main_y}" '
+                   f'fill="none" stroke="{col}" stroke-width="6" stroke-linecap="round"/>')
+        for k in range(1, int((x2 - x1 - 160) / 60) + 2):
+            out.append(f'<circle cx="{x1 + 80 + (k - 1) * 60}" cy="{y}" r="11" fill="#10201a" stroke="{col}" stroke-width="5"/>')
+    for x in xs:
+        out.append(f'<circle cx="{x}" cy="{main_y}" r="14" fill="#10201a" stroke="#7cc49a" stroke-width="6"/>')
+    out.append(f'<circle cx="700" cy="{main_y}" r="22" fill="#7cc49a"/><path d="M690 {main_y} l8 9 l14 -18" fill="none" stroke="#10201a" '
+               'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg("#10201a", "".join(out))
+
+
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
           "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "dzone": dzone,
-          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "conferences": conferences,
+          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
-          "memberships": memberships}
+          "memberships": memberships, "open-source": open_source}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

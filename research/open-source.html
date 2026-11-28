@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open source | Akshay Sharma</title>
+<meta name="description" content="Akshay Sharma: Open source. DataRanger, pipeverify and the benchmarks and research code behind the papers.">
+<meta name="author" content="Akshay Sharma">
+<link rel="canonical" href="https://akshaysharma1088.github.io/research/open-source.html">
+<meta property="og:title" content="Open source | Akshay Sharma">
+<meta property="og:description" content="Akshay Sharma: Open source. DataRanger, pipeverify and the benchmarks and research code behind the papers.">
+<meta property="og:url" content="https://akshaysharma1088.github.io/research/open-source.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+<script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">Akshay Sharma</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#research" aria-current="page">Research</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../writing/">Writing</a></li>
+        <li><a href="../#community">Community</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><button type="button" class="theme" id="theme" aria-label="Switch light or dark theme">◐</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="../">Home</a> / <a href="../#research">Research</a> / Open source</p>
+<section class="pub-hero">
+  <div>
+    <p class="eyebrow">Tools · Benchmarks · Code</p>
+    <h1>Open source</h1>
+    <p class="lede">DataRanger, pipeverify and the benchmarks and research code behind the papers.</p>
+    <nav class="jump" aria-label="On this page"><a href="#open-source-tools">Open-source tools <b>3</b></a><a href="#benchmarks">Benchmarks <b>5</b></a><a href="#research-code">Research code <b>3</b></a></nav>
+    <p class="stat" id="downloads" hidden></p>
+  </div>
+  <img src="../assets/covers/open-source.svg" alt="" width="800" height="450">
+</section>
+<section class="group" id="open-source-tools"><h2>Open-source tools</h2><p class="group-intro">Installable tools for data teams, on PyPI and dbt.</p><div class="projects"><article class="project"><h3><a href="https://github.com/akshaysharma1088/dataranger">DataRanger</a></h3><p>Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, GitHub Action, MCP. OpenSSF Best Practices badge.</p><code class="install">pip install dataranger</code><p class="links"><a href="https://github.com/akshaysharma1088/dataranger">GitHub ↗</a> <a href="https://pypi.org/project/dataranger/">PyPI ↗</a> <a href="https://doi.org/10.5281/zenodo.23787418">DOI 10.5281/zenodo.23787418</a></p><span class="stats" data-repo="akshaysharma1088/dataranger"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/pipeverify">pipeverify</a></h3><p>Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt and Snowflake sources, MCP. OpenSSF Best Practices badge.</p><code class="install">pip install pipeverify</code><p class="links"><a href="https://github.com/akshaysharma1088/pipeverify">GitHub ↗</a> <a href="https://pypi.org/project/pipeverify/">PyPI ↗</a> <a href="https://doi.org/10.5281/zenodo.23542277">DOI 10.5281/zenodo.23542277</a></p><span class="stats" data-repo="akshaysharma1088/pipeverify"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/dbt-dataranger">dbt-dataranger</a></h3><p>dbt package that reconciles a model with the raw table it was built from, day by day.</p><p class="links"><a href="https://github.com/akshaysharma1088/dbt-dataranger">GitHub ↗</a></p><span class="stats" data-repo="akshaysharma1088/dbt-dataranger"></span></article></div></section><section class="group" id="benchmarks"><h2>Benchmarks</h2><p class="group-intro">Public tasks with executable checks, so results can be reproduced.</p><div class="projects"><article class="project"><h3><a href="https://github.com/akshaysharma1088/etl-transbench">ETL-TransBench</a></h3><p>32 legacy ETL translation tasks with executable oracles.</p><p class="links"><a href="https://github.com/akshaysharma1088/etl-transbench">GitHub ↗</a> <a href="https://doi.org/10.5281/zenodo.23307741">DOI 10.5281/zenodo.23307741</a></p><span class="stats" data-repo="akshaysharma1088/etl-transbench"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/pipemend">PipeMend</a></h3><p>64 broken pipelines graded on whether the data is right afterwards.</p><p class="links"><a href="https://github.com/akshaysharma1088/pipemend">GitHub ↗</a> <a href="https://doi.org/10.5281/zenodo.23510784">DOI 10.5281/zenodo.23510784</a></p><span class="stats" data-repo="akshaysharma1088/pipemend"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/lakehouse-governance-bench">Lakehouse governance bench</a></h3><p>Reproducible governance checks for Snowflake lakehouses.</p><p class="links"><a href="https://github.com/akshaysharma1088/lakehouse-governance-bench">GitHub ↗</a></p><span class="stats" data-repo="akshaysharma1088/lakehouse-governance-bench"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/governed-kg-retrieval">Governed KG retrieval</a></h3><p>Benchmark and code for scoping knowledge-graph retrieval by bounded contexts or graph communities, with role-based authorization. Companion to the IEEE CCWC 2027 paper.</p><p class="links"><a href="https://github.com/akshaysharma1088/governed-kg-retrieval">GitHub ↗</a></p><span class="stats" data-repo="akshaysharma1088/governed-kg-retrieval"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/bird-route-benchmark">BIRD-Route</a></h3><p>A two-regime sentiment benchmark with a dual negative-control audit and uncertainty-aware routing across lexicons, fine-tuned transformers and prompted LLMs.</p><p class="links"><a href="https://github.com/akshaysharma1088/bird-route-benchmark">GitHub ↗</a></p><span class="stats" data-repo="akshaysharma1088/bird-route-benchmark"></span></article></div></section><section class="group" id="research-code"><h2>Research code</h2><p class="group-intro">Code that accompanies the papers and preprints.</p><div class="projects"><article class="project"><h3><a href="https://github.com/akshaysharma1088/EDMD-Framework">EDMD framework</a></h3><p>Event-driven medallion pipelines for credit risk features.</p><p class="links"><a href="https://github.com/akshaysharma1088/EDMD-Framework">GitHub ↗</a> <a href="https://doi.org/10.5281/zenodo.23548441">DOI 10.5281/zenodo.23548441</a></p><span class="stats" data-repo="akshaysharma1088/EDMD-Framework"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/Credit_Line_Determination">Credit line determination</a></h3><p>Risk-constrained, explainable credit line increase models.</p><p class="links"><a href="https://github.com/akshaysharma1088/Credit_Line_Determination">GitHub ↗</a> <a href="https://doi.org/10.5281/zenodo.23710023">DOI 10.5281/zenodo.23710023</a></p><span class="stats" data-repo="akshaysharma1088/Credit_Line_Determination"></span></article><article class="project"><h3><a href="https://github.com/akshaysharma1088/fraudrag">FraudRAG</a></h3><p>Research prototype for evidence-grounded financial document checks.</p><p class="links"><a href="https://github.com/akshaysharma1088/fraudrag">GitHub ↗</a></p><span class="stats" data-repo="akshaysharma1088/fraudrag"></span></article></div></section>
+<p class="sub-h">More in research</p>
+<div class="pubs"><a class="pub" href="../research/ieee.html"><img src="../assets/covers/ieee.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Papers · Reviews · Membership</span><h3>IEEE</h3><p>Papers at three IEEE conferences, peer review for IEEE journals, and Senior Membership.</p><span class="more">Open →</span></div></a><a class="pub" href="../research/iet-wiley.html"><img src="../assets/covers/iet-wiley.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journal article · Reviews · Membership</span><h3>IET and Wiley</h3><p>A journal article in IET Software, peer review for a Wiley journal, and IET membership.</p><span class="more">Open →</span></div></a><a class="pub" href="../research/preprints.html"><img src="../assets/covers/preprints.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">SSRN · ResearchGate</span><h3>Preprints</h3><p>Nine working papers on AI agents, data platforms and credit risk.</p><span class="more">Open →</span></div></a></div><script>
+(function () {
+  // Live stars and forks from GitHub's public API; the cards read fine without them.
+  var month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+  document.querySelectorAll('.stats[data-repo]').forEach(function (s) {
+    fetch('https://api.github.com/repos/' + s.getAttribute('data-repo'))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var parts = [];
+        if (j.stargazers_count) parts.push('★ ' + j.stargazers_count);
+        if (j.forks_count) parts.push(j.forks_count + (j.forks_count === 1 ? ' fork' : ' forks'));
+        if (j.pushed_at) parts.push('updated ' + month.format(new Date(j.pushed_at)));
+        s.textContent = parts.join(' · ');
+      }).catch(function () {});
+  });
+  // Combined PyPI downloads, refreshed daily in the profile repository.
+  var box = document.getElementById('downloads');
+  if (box) fetch('https://raw.githubusercontent.com/akshaysharma1088/akshaysharma1088/main/stats/ecosystem_metrics.json')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { if (j.total_downloads) { box.textContent = j.total_downloads.toLocaleString('en') + ' downloads on PyPI (DataRanger and pipeverify)'; box.hidden = false; } })
+    .catch(function () {});
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Akshay Sharma</span>
+    <span>Views are my own.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  btn.addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
