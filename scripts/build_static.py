@@ -243,18 +243,68 @@ def row_html(r):
             f'{meta}</div></li>')
 
 
+def project_html(b):
+    """One repository as a card: name, what it does, how to get it, live GitHub stats."""
+    chips = [f'<a href="https://github.com/{e(b["repo"])}">GitHub ↗</a>']
+    if b.get("pypi"):
+        chips.append(f'<a href="https://pypi.org/project/{e(b["pypi"])}/">PyPI ↗</a>')
+    if b.get("doi"):
+        chips.append(f'<a href="https://doi.org/{e(b["doi"])}">DOI {e(b["doi"])}</a>')
+    install = f'<code class="install">pip install {e(b["pypi"])}</code>' if b.get("pypi") else ""
+    return (f'<article class="project"><h3><a href="https://github.com/{e(b["repo"])}">{e(b["name"])}</a></h3>'
+            f'<p>{e(b["summary"])}</p>{install}<p class="links">{" ".join(chips)}</p>'
+            f'<span class="stats" data-repo="{e(b["repo"])}"></span></article>')
+
+
+STATS_SCRIPT = """<script>
+(function () {
+  // Live stars and forks from GitHub's public API; the cards read fine without them.
+  var month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+  document.querySelectorAll('.stats[data-repo]').forEach(function (s) {
+    fetch('https://api.github.com/repos/' + s.getAttribute('data-repo'))
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var parts = [];
+        if (j.stargazers_count) parts.push('★ ' + j.stargazers_count);
+        if (j.forks_count) parts.push(j.forks_count + (j.forks_count === 1 ? ' fork' : ' forks'));
+        if (j.pushed_at) parts.push('updated ' + month.format(new Date(j.pushed_at)));
+        s.textContent = parts.join(' · ');
+      }).catch(function () {});
+  });
+  // Combined PyPI downloads, refreshed daily in the profile repository.
+  var box = document.getElementById('downloads');
+  if (box) fetch('https://raw.githubusercontent.com/akshaysharma1088/akshaysharma1088/main/stats/ecosystem_metrics.json')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { if (j.total_downloads) { box.textContent = j.total_downloads.toLocaleString('en') + ' downloads on PyPI (DataRanger and pipeverify)'; box.hidden = false; } })
+    .catch(function () {});
+})();
+</script>"""
+
+
 def write_collections(d):
     made = []
     cols = d.get("collections", [])
     for col in cols:
         section = col["section"]
         (ROOT / section).mkdir(exist_ok=True)
-        groups = [(g["title"], group_rows(g, d)) for g in col["groups"]]
+        has_projects = any("projects" in g for g in col["groups"])
+        projects = {g["title"]: [b for b in d["benchmarks"] if b.get("category") == g["projects"]]
+                    for g in col["groups"] if "projects" in g}
+        groups = [(g["title"], projects.get(g["title"]) or group_rows(g, d)) for g in col["groups"]]
+        intros = {g["title"]: g.get("intro", "") for g in col["groups"]}
         counts = {g["title"]: g.get("count") for g in col["groups"]}  # a group may state its own count
         anchor = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")  # noqa: E731
         jump = "".join(f'<a href="#{anchor(t)}">{e(t)} <b>{counts[t] or len(rows)}</b></a>' for t, rows in groups)
-        blocks = "".join(f'<section class="group" id="{anchor(t)}"><h2>{e(t)}</h2><ul class="articles rows">'
-                         f'{"".join(row_html(r) for r in rows)}</ul></section>' for t, rows in groups)
+        def block(t, rows):
+            intro = f'<p class="group-intro">{e(intros[t])}</p>' if intros[t] else ""
+            if t in projects:
+                inner = f'<div class="projects">{"".join(project_html(b) for b in rows)}</div>'
+            else:
+                inner = f'<ul class="articles rows">{"".join(row_html(r) for r in rows)}</ul>'
+            return f'<section class="group" id="{anchor(t)}"><h2>{e(t)}</h2>{intro}{inner}</section>'
+
+        blocks = "".join(block(t, rows) for t, rows in groups)
+        extra = '<p class="stat" id="downloads" hidden></p>' if has_projects else ""
         others = "".join(collection_tile(o, "../") for o in cols if o["section"] == section and o is not col)
         body = f"""<p class="crumb"><a href="../">Home</a> / <a href="../#{section}">{SECTION_NAMES[section]}</a> / {e(col["name"])}</p>
 <section class="pub-hero">
@@ -263,12 +313,13 @@ def write_collections(d):
     <h1>{e(col["name"])}</h1>
     <p class="lede">{e(col.get("blurb", ""))}</p>
     <nav class="jump" aria-label="On this page">{jump}</nav>
+    {extra}
   </div>
   <img src="../assets/covers/{e(col["slug"])}.svg" alt="" width="800" height="450">
 </section>
 {blocks}
 <p class="sub-h">More in {SECTION_NAMES[section].lower()}</p>
-<div class="pubs">{others}</div>"""
+<div class="pubs">{others}</div>{STATS_SCRIPT if has_projects else ""}"""
         path = f'{section}/{col["slug"]}.html'
         (ROOT / path).write_text(page(f'{col["name"]} | Akshay Sharma', f'Akshay Sharma: {col["name"]}. {col.get("blurb", "")}',
                                       path, body, current=section), encoding="utf-8")
@@ -281,7 +332,6 @@ def main():
     blocks = {
         "runlog": "".join(f'<li><time>{e(r["date"])}</time><span>{e(r["text"])}</span></li>' for r in d["runlog"]),
         "research-cards": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "research"),
-        "bench": "".join(bench(b) for b in d["benchmarks"]),
         "outlet-cards": "".join(tile(c) for c in d["outlet_cards"]),
         "community-tiles": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "community"),
     }
