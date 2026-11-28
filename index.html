@@ -48,7 +48,7 @@
    "mainEntity": {
     "@id": "https://akshaysharma1088.github.io/#person"
    },
-   "dateModified": "2026-11-28T14:54:54-06:00"
+   "dateModified": "2026-11-28T15:04:07-06:00"
   },
   {
    "@type": "Person",
@@ -566,6 +566,22 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .items li[hidden] { display: none; }
 .authors { display: block; font-family: var(--mono); font-size: 12px; margin-top: 2px; }
 
+/* tiles: a picture, the publication, how many articles */
+.pubs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pub { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.pub:hover { color: inherit; border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 26px rgba(24, 32, 29, .10); }
+.pub img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--rule); }
+.pub-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.pub .kind { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.pub h3 { font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.25; margin: 0; }
+.pub p { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.pub .more { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.pub:hover .more { color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .pub { transition: none; } .pub:hover { transform: none; } }
+@media (max-width: 860px) { .pubs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pubs { grid-template-columns: 1fr; } }
+.all-writing { margin-top: 22px; }
+
 /* placards */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
@@ -683,8 +699,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           </li>
         </ul>
         <div class="actions"><a class="btn primary" href="https://akshaysharma10.substack.com">Subscribe on Substack</a></div>
-        <p class="sub-h">Articles in other publications</p>
-        <div class="cards" id="outlet-cards"><!-- gen:outlet-cards --><article class="card"><div class="card-top"><span class="kind">Publication</span><span class="tag pub">Published</span></div><div class="head"><div class="logo"><b>SFE</b></div><div><h3><a href="https://engineering.salesforce.com/">Salesforce Engineering Blog</a></h3><p class="where">Salesforce&#x27;s engineering publication</p></div></div><ul><li><a href="https://engineering.salesforce.com/5-lessons-in-ai-context-engineering-why-more-context-is-not-better/">5 Lessons in AI Context Engineering: Why More Context Is Not Better</a><span class="note">Nov 2026</span></li></ul></article><article class="card"><div class="card-top"><span class="kind">Publication</span><span class="tag">Top writer</span></div><div class="head"><div class="logo"><b>HN</b></div><div><h3><a href="https://hackernoon.com/about/akshaysharma10">HackerNoon</a></h3><p class="where">4 articles · #3 Top AI Writer, November 2026</p></div></div><ul><li><a href="https://hackernoon.com/enforcing-data-contracts-and-lineage-in-python">Enforcing Data Contracts and Lineage in Python</a><span class="note">Nov 2026</span></li><li><a href="https://hackernoon.com/how-to-evaluate-snowflake-cortex-embedding-models-for-enterprise-search">How to Evaluate Snowflake Cortex Embedding Models for Enterprise Search</a><span class="note">Nov 2026</span></li><li><a href="https://hackernoon.com/old-school-rules-vs-open-source-llms-a-three-round-fight-over-fake-bank-statements">Old-School Rules vs. Open-Source LLMs: A Three-Round Fight Over Fake Bank Statements</a><span class="note">Nov 2026</span></li><li><a href="https://hackernoon.com/benchmarking-claude-haiku-sonnet-and-opus-on-64-broken-data-pipelines">Benchmarking Claude Haiku, Sonnet, and Opus on 64 Broken Data Pipelines</a><span class="note">Nov 2026</span></li></ul></article><article class="card"><div class="card-top"><span class="kind">Publication</span><span class="tag pub">Published</span></div><div class="head"><div class="logo"><b>SF</b></div><div><h3><a href="https://medium.com/snowflake">Snowflake Builders Blog</a></h3><p class="where">Snowflake&#x27;s community blog on Medium</p></div></div><ul><li><a href="https://medium.com/snowflake/from-support-transcripts-to-trusted-ai-agents-building-a-knowledge-architecture-with-snowflake-4569fe0ebd5a">From Support Transcripts to Trusted AI Agents: Building a Knowledge Architecture with Snowflake</a><span class="note">Nov 2026</span></li></ul></article><article class="card"><div class="card-top"><span class="kind">Publication</span><span class="tag pub">Published</span></div><div class="head"><div class="logo"><b>DEV</b></div><div><h3><a href="https://dev.to/akshaysharma10">DEV Community</a></h3><p class="where">Author profile</p></div></div><ul><li><a href="https://dev.to/akshaysharma10/beyond-sentiment-customer-intelligence-with-snowflake-cortex-ai-and-streamlit-280m">Beyond Sentiment: Customer Intelligence with Snowflake Cortex AI and Streamlit</a><span class="note">Nov 2026</span></li></ul></article><article class="card"><div class="card-top"><span class="kind">Publication</span></div><div class="head"><div class="logo"><b>DZ</b></div><div><h3><a href="https://dzone.com/users/5620337/akshaysharma1088.html">DZone</a></h3><p class="where">Author profile</p></div></div><ul><li><a href="https://dzone.com/users/5620337/akshaysharma1088.html">Articles on DZone</a><span class="note">See the author profile</span></li></ul></article><!-- /gen:outlet-cards --></div>
+        <p class="sub-h">Articles by publication</p>
+        <div class="pubs" id="outlet-cards"><!-- gen:outlet-cards --><a class="pub" href="writing/salesforce-engineering.html"><img src="assets/covers/salesforce-engineering.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>Salesforce Engineering Blog</h3><p>Lessons from building AI context for customer data at Salesforce.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/hackernoon.html"><img src="assets/covers/hackernoon.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">4 articles</span><h3>HackerNoon</h3><p>Benchmarks and field notes on AI agents, data contracts and pipelines.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/snowflake.html"><img src="assets/covers/snowflake.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">3 articles</span><h3>Snowflake Builders Blog</h3><p>Building trustworthy AI and data systems on Snowflake.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/dev-genius.html"><img src="assets/covers/dev-genius.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">3 articles</span><h3>Dev Genius</h3><p>Practical Snowflake and data platform engineering.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/medium.html"><img src="assets/covers/medium.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>Medium</h3><p>Domain-driven architecture for financial data systems.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/dev-community.html"><img src="assets/covers/dev-community.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>DEV Community</h3><p>Hands-on builds with Snowflake Cortex AI and Streamlit.</p><span class="more">See all articles →</span></div></a><a class="pub" href="https://dzone.com/users/5620337/akshaysharma1088.html"><img src="assets/covers/dzone.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Author profile</span><h3>DZone</h3><p>Articles on data engineering, on my DZone author profile.</p><span class="more">Open the profile ↗</span></div></a><!-- /gen:outlet-cards --></div>
+        <p class="all-writing"><a class="btn" href="writing/">See all writing →</a></p>
       </div>
     </div>
   </section>
@@ -783,7 +800,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   }
   function renderData(d) {
     if (d.runlog) fill('runlog', d.runlog.map(function (r) { var li = el('li'); li.appendChild(el('time', null, r.date)); li.appendChild(el('span', null, r.text)); return li; }));
-    [['research_cards', 'research-cards'], ['outlet_cards', 'outlet-cards'], ['speaking_cards', 'speaking-cards'], ['service_cards', 'service-cards']].forEach(function (p) { if (d[p[0]]) fill(p[1], d[p[0]].map(card)); });
+    [['research_cards', 'research-cards'], ['speaking_cards', 'speaking-cards'], ['service_cards', 'service-cards']].forEach(function (p) { if (d[p[0]]) fill(p[1], d[p[0]].map(card)); });
     if (d.benchmarks) {
       fill('bench', d.benchmarks.map(function (b) {
         var a = el('a'); a.href = 'https://github.com/' + b.repo;

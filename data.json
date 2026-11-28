@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text.",
+  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile.",
   "runlog": [
     {
       "date": "Nov 2026",
@@ -239,7 +239,9 @@
         }
       ],
       "mark": "SFE",
-      "logo": "assets/logos/salesforce-engineering.png"
+      "logo": "assets/logos/salesforce-engineering.png",
+      "slug": "salesforce-engineering",
+      "blurb": "Lessons from building AI context for customer data at Salesforce."
     },
     {
       "kind": "Publication",
@@ -270,15 +272,27 @@
         }
       ],
       "mark": "HN",
-      "logo": "assets/logos/hackernoon.png"
+      "logo": "assets/logos/hackernoon.png",
+      "slug": "hackernoon",
+      "blurb": "Benchmarks and field notes on AI agents, data contracts and pipelines."
     },
     {
       "kind": "Publication",
       "name": "Snowflake Builders Blog",
       "url": "https://medium.com/snowflake",
-      "meta": "Snowflake's community blog on Medium",
+      "meta": "3 articles · Snowflake's community blog on Medium",
       "status": "Published",
       "items": [
+        {
+          "title": "Snowflake Is Moving the Database Boundary: Why Postgres, Openflow and Agents Matter More Together",
+          "url": "https://medium.com/snowflake/snowflake-is-moving-the-database-boundary-why-postgres-openflow-and-agents-matter-more-together-a2331da1a745",
+          "note": "Nov 2026"
+        },
+        {
+          "title": "Treat LLM Output as Evidence, Not Truth: A Production Pattern for Sentiment and NER",
+          "url": "https://medium.com/snowflake/treat-llm-output-as-evidence-not-truth-a-production-pattern-for-sentiment-and-ner-43bdbd4bed6e",
+          "note": "Nov 2026"
+        },
         {
           "title": "From Support Transcripts to Trusted AI Agents: Building a Knowledge Architecture with Snowflake",
           "url": "https://medium.com/snowflake/from-support-transcripts-to-trusted-ai-agents-building-a-knowledge-architecture-with-snowflake-4569fe0ebd5a",
@@ -286,7 +300,55 @@
         }
       ],
       "mark": "SF",
-      "logo": "assets/logos/snowflake.png"
+      "logo": "assets/logos/snowflake.png",
+      "slug": "snowflake",
+      "blurb": "Building trustworthy AI and data systems on Snowflake."
+    },
+    {
+      "kind": "Publication",
+      "name": "Dev Genius",
+      "url": "https://medium.com/dev-genius",
+      "meta": "3 articles · Developer publication on Medium",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Why Your Data Platform Keeps Breaking, and Why the Fix Isn't Another Tool",
+          "url": "https://medium.com/dev-genius/why-your-data-platform-keeps-breaking-and-why-the-fix-isnt-another-tool-c915c16c8b31",
+          "note": "Jun 2026"
+        },
+        {
+          "title": "Snowpark: The Game Changer for Data Engineers and Data Scientists",
+          "url": "https://medium.com/dev-genius/snowpark-the-game-changer-for-data-engineers-and-data-scientists-839a1d19f809",
+          "note": "Mar 2025"
+        },
+        {
+          "title": "Ways to Improve Performance of Snowflake SQL",
+          "url": "https://medium.com/dev-genius/ways-to-improve-performance-of-snowflake-sql-416057bbf30c",
+          "note": "Jan 2025"
+        }
+      ],
+      "mark": "DG",
+      "logo": "assets/logos/dev-genius.png",
+      "slug": "dev-genius",
+      "blurb": "Practical Snowflake and data platform engineering."
+    },
+    {
+      "kind": "Publication",
+      "name": "Medium",
+      "url": "https://medium.com/@akshay.sharma1088",
+      "meta": "Author profile",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Exploring Domain-Driven Architecture in Credit Card Systems",
+          "url": "https://medium.com/@akshay.sharma1088/exploring-domain-driven-architecture-in-credit-card-systems-67d9cc374c0e",
+          "note": "Dec 2024"
+        }
+      ],
+      "mark": "M",
+      "logo": "assets/logos/medium.png",
+      "slug": "medium",
+      "blurb": "Domain-driven architecture for financial data systems."
     },
     {
       "kind": "Publication",
@@ -302,7 +364,9 @@
         }
       ],
       "mark": "DEV",
-      "logo": "assets/logos/dev.png"
+      "logo": "assets/logos/dev.png",
+      "slug": "dev-community",
+      "blurb": "Hands-on builds with Snowflake Cortex AI and Streamlit."
     },
     {
       "kind": "Publication",
@@ -318,7 +382,10 @@
         }
       ],
       "mark": "DZ",
-      "logo": "assets/logos/dzone.png"
+      "logo": "assets/logos/dzone.png",
+      "slug": "dzone",
+      "blurb": "Articles on data engineering, on my DZone author profile.",
+      "external": true
     }
   ],
   "speaking_cards": [

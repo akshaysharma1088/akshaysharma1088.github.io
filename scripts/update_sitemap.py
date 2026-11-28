@@ -15,6 +15,13 @@ SITEMAP = "sitemap.xml"
 SOURCES = {  # page URL -> files whose changes count as a change to that page
     "https://akshaysharma1088.github.io/": ["index.html", "data.json", "posts.json"],
     "https://akshaysharma1088.github.io/projects.html": ["projects.html"],
+    "https://akshaysharma1088.github.io/writing/": ["writing/index.html"],
+    "https://akshaysharma1088.github.io/writing/salesforce-engineering.html": ["writing/salesforce-engineering.html"],
+    "https://akshaysharma1088.github.io/writing/hackernoon.html": ["writing/hackernoon.html"],
+    "https://akshaysharma1088.github.io/writing/snowflake.html": ["writing/snowflake.html"],
+    "https://akshaysharma1088.github.io/writing/dev-genius.html": ["writing/dev-genius.html"],
+    "https://akshaysharma1088.github.io/writing/medium.html": ["writing/medium.html"],
+    "https://akshaysharma1088.github.io/writing/dev-community.html": ["writing/dev-community.html"],
 }
 
 
