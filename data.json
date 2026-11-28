@@ -276,9 +276,19 @@
       "kind": "Publication",
       "name": "Snowflake Builders Blog",
       "url": "https://medium.com/snowflake",
-      "meta": "Snowflake's community blog on Medium",
+      "meta": "3 articles · Snowflake's community blog on Medium",
       "status": "Published",
       "items": [
+        {
+          "title": "Snowflake Is Moving the Database Boundary: Why Postgres, Openflow and Agents Matter More Together",
+          "url": "https://medium.com/snowflake/snowflake-is-moving-the-database-boundary-why-postgres-openflow-and-agents-matter-more-together-a2331da1a745",
+          "note": "Nov 2026"
+        },
+        {
+          "title": "Treat LLM Output as Evidence, Not Truth: A Production Pattern for Sentiment and NER",
+          "url": "https://medium.com/snowflake/treat-llm-output-as-evidence-not-truth-a-production-pattern-for-sentiment-and-ner-43bdbd4bed6e",
+          "note": "Nov 2026"
+        },
         {
           "title": "From Support Transcripts to Trusted AI Agents: Building a Knowledge Architecture with Snowflake",
           "url": "https://medium.com/snowflake/from-support-transcripts-to-trusted-ai-agents-building-a-knowledge-architecture-with-snowflake-4569fe0ebd5a",
@@ -287,6 +297,27 @@
       ],
       "mark": "SF",
       "logo": "assets/logos/snowflake.png"
+    },
+    {
+      "kind": "Publication",
+      "name": "Dev Genius",
+      "url": "https://medium.com/dev-genius",
+      "meta": "Developer publication on Medium",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Snowpark: The Game Changer for Data Engineers and Data Scientists",
+          "url": "https://medium.com/dev-genius/snowpark-the-game-changer-for-data-engineers-and-data-scientists-839a1d19f809",
+          "note": ""
+        },
+        {
+          "title": "Ways to Improve Performance of Snowflake SQL",
+          "url": "https://medium.com/dev-genius/ways-to-improve-performance-of-snowflake-sql-416057bbf30c",
+          "note": ""
+        }
+      ],
+      "mark": "DG",
+      "logo": "assets/logos/dev-genius.png"
     },
     {
       "kind": "Publication",
