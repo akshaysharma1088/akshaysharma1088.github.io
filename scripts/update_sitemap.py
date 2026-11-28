@@ -24,7 +24,6 @@ SOURCES = {  # page URL -> files whose changes count as a change to that page
     "https://akshaysharma1088.github.io/writing/dev-community.html": ["writing/dev-community.html"],
     "https://akshaysharma1088.github.io/research/ieee.html": ["research/ieee.html"],
     "https://akshaysharma1088.github.io/research/iet-wiley.html": ["research/iet-wiley.html"],
-    "https://akshaysharma1088.github.io/research/conferences.html": ["research/conferences.html"],
     "https://akshaysharma1088.github.io/research/preprints.html": ["research/preprints.html"],
     "https://akshaysharma1088.github.io/community/speaking.html": ["community/speaking.html"],
     "https://akshaysharma1088.github.io/community/peer-review.html": ["community/peer-review.html"],

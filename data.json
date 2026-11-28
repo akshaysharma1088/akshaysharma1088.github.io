@@ -85,7 +85,7 @@
     {
       "kind": "Conference",
       "name": "ISASF 2026",
-      "meta": "Co-authored paper",
+      "meta": "IEEE conference · Co-authored paper",
       "status": "Accepted",
       "items": [
         {
@@ -100,7 +100,7 @@
     {
       "kind": "Conference",
       "name": "IIPEM 2026",
-      "meta": "Co-authored paper",
+      "meta": "IEEE conference · Co-authored paper",
       "status": "Accepted",
       "items": [
         {
@@ -600,7 +600,7 @@
       "slug": "ieee",
       "name": "IEEE",
       "kicker": "Papers · Reviews · Membership",
-      "blurb": "Conference papers, peer review for IEEE journals, and Senior Membership.",
+      "blurb": "Papers at three IEEE conferences, peer review for IEEE journals, and Senior Membership.",
       "groups": [
         {
           "title": "Conference papers",
@@ -608,6 +608,14 @@
             [
               "research_cards",
               "IEEE CCWC 2027"
+            ],
+            [
+              "research_cards",
+              "ISASF 2026"
+            ],
+            [
+              "research_cards",
+              "IIPEM 2026"
             ]
           ]
         },
@@ -672,28 +680,6 @@
           ],
           "match": "IET",
           "tag": "Member"
-        }
-      ]
-    },
-    {
-      "section": "research",
-      "slug": "conferences",
-      "name": "Other conferences",
-      "kicker": "Co-authored papers",
-      "blurb": "Co-authored papers accepted at ISASF 2026 and IIPEM 2026.",
-      "groups": [
-        {
-          "title": "Conference papers",
-          "from": [
-            [
-              "research_cards",
-              "ISASF 2026"
-            ],
-            [
-              "research_cards",
-              "IIPEM 2026"
-            ]
-          ]
         }
       ]
     },
