@@ -1,5 +1,5 @@
 {
-  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text.",
+  "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile.",
   "runlog": [
     {
       "date": "Nov 2026",
@@ -239,7 +239,9 @@
         }
       ],
       "mark": "SFE",
-      "logo": "assets/logos/salesforce-engineering.png"
+      "logo": "assets/logos/salesforce-engineering.png",
+      "slug": "salesforce-engineering",
+      "blurb": "Lessons from building AI context for customer data at Salesforce."
     },
     {
       "kind": "Publication",
@@ -270,7 +272,9 @@
         }
       ],
       "mark": "HN",
-      "logo": "assets/logos/hackernoon.png"
+      "logo": "assets/logos/hackernoon.png",
+      "slug": "hackernoon",
+      "blurb": "Benchmarks and field notes on AI agents, data contracts and pipelines."
     },
     {
       "kind": "Publication",
@@ -296,7 +300,9 @@
         }
       ],
       "mark": "SF",
-      "logo": "assets/logos/snowflake.png"
+      "logo": "assets/logos/snowflake.png",
+      "slug": "snowflake",
+      "blurb": "Building trustworthy AI and data systems on Snowflake."
     },
     {
       "kind": "Publication",
@@ -322,7 +328,9 @@
         }
       ],
       "mark": "DG",
-      "logo": "assets/logos/dev-genius.png"
+      "logo": "assets/logos/dev-genius.png",
+      "slug": "dev-genius",
+      "blurb": "Practical Snowflake and data platform engineering."
     },
     {
       "kind": "Publication",
@@ -338,7 +346,9 @@
         }
       ],
       "mark": "M",
-      "logo": "assets/logos/medium.png"
+      "logo": "assets/logos/medium.png",
+      "slug": "medium",
+      "blurb": "Domain-driven architecture for financial data systems."
     },
     {
       "kind": "Publication",
@@ -354,7 +364,9 @@
         }
       ],
       "mark": "DEV",
-      "logo": "assets/logos/dev.png"
+      "logo": "assets/logos/dev.png",
+      "slug": "dev-community",
+      "blurb": "Hands-on builds with Snowflake Cortex AI and Streamlit."
     },
     {
       "kind": "Publication",
@@ -370,7 +382,10 @@
         }
       ],
       "mark": "DZ",
-      "logo": "assets/logos/dzone.png"
+      "logo": "assets/logos/dzone.png",
+      "slug": "dzone",
+      "blurb": "Articles on data engineering, on my DZone author profile.",
+      "external": true
     }
   ],
   "speaking_cards": [
