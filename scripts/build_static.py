@@ -1,6 +1,6 @@
 """Copy data.json into index.html's static HTML, so search engines and visitors without JavaScript
-see the same placards, and write the pages under writing/ (one per publication, plus an index of every
-article). Run after editing data.json:  python3 scripts/build_static.py
+see the same placards, and write the pages behind the picture tiles: writing/ (one per publication, plus an index of every
+article), research/ and community/ (one per entry in `collections`). Run after editing data.json:  python3 scripts/build_static.py
 """
 import html
 import json
@@ -96,7 +96,9 @@ NEWSLETTER = {"slug": "newsletter", "name": "Substack newsletter", "url": "https
               "external": True, "blurb": "Every two weeks: one finding on AI agents that keep data correct."}
 
 
-def page(title, description, path, body):
+def page(title, description, path, body, current="writing"):
+    here = {"research": "../#research", "writing": "../writing/", "community": "../#community"}
+    cur = lambda name: ' aria-current="page"' if name == current else ""  # noqa: E731
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -113,7 +115,7 @@ def page(title, description, path, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/writing.css">
+<link rel="stylesheet" href="../assets/pages.css">
 <script>try {{ var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); }} catch (e) {{}}</script>
 </head>
 <body>
@@ -122,10 +124,10 @@ def page(title, description, path, body):
     <a class="brand" href="../">Akshay Sharma</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="../#research">Research</a></li>
+        <li><a href="{here["research"]}"{cur("research")}>Research</a></li>
         <li><a href="../#experience">Experience</a></li>
-        <li><a href="./" aria-current="page">Writing</a></li>
-        <li><a href="../#community">Community</a></li>
+        <li><a href="{here["writing"]}"{cur("writing")}>Writing</a></li>
+        <li><a href="{here["community"]}"{cur("community")}>Community</a></li>
         <li><a href="../#contact">Contact</a></li>
         <li><button type="button" class="theme" id="theme" aria-label="Switch light or dark theme">◐</button></li>
       </ul>
@@ -202,15 +204,86 @@ def write_pages(cards):
     return [f'writing/{c["slug"]}.html' for c in inner] + ["writing/"]
 
 
+SECTION_NAMES = {"research": "Research", "community": "Community"}
+
+
+def collection_tile(col, up=""):
+    return (f'<a class="pub" href="{up}{col["section"]}/{e(col["slug"])}.html">'
+            f'<img src="{up}assets/covers/{e(col["slug"])}.svg" alt="" width="800" height="450" loading="lazy">'
+            f'<div class="pub-body"><span class="kind">{e(col.get("kicker", ""))}</span><h3>{e(col["name"])}</h3>'
+            f'<p>{e(col.get("blurb", ""))}</p><span class="more">Open →</span></div></a>')
+
+
+def group_rows(group, d):
+    """The rows of one group: its own `rows`, or rows pulled from the cards named in `from`."""
+    rows = [dict(r) for r in group.get("rows", [])]
+    for key, name in group.get("from", []):
+        found = [c for c in d[key] if c["name"] == name]
+        if not found:
+            raise SystemExit(f'collections: no card named "{name}" in {key}')
+        c = found[0]
+        tag = group.get("tag", c.get("status", ""))
+        if not c.get("items"):
+            rows.append({"title": c["name"], "url": c.get("url", ""), "tag": tag, "meta": c.get("meta", "")})
+            continue
+        for it in c["items"]:
+            if "match" in group and group["match"] not in it["title"]:
+                continue
+            if "match_note" in group and group["match_note"] not in it.get("note", ""):
+                continue
+            generic = c["name"] in ("Preprints", "Earlier talks and workshops", "Judge and mentor", "IEEE and IET")
+            meta = " · ".join(x for x in ([] if generic else [c["name"], c.get("meta", "")]) + [it.get("note", "")] if x)
+            rows.append({"title": it["title"], "url": it.get("url", ""), "tag": tag, "meta": meta})
+    return rows
+
+
+def row_html(r):
+    meta = f'<span class="src">{e(r["meta"])}</span>' if r.get("meta") else ""
+    return (f'<li><span class="when">{e(r.get("tag", ""))}</span><div><h3>{link(r.get("url"), r["title"])}</h3>'
+            f'{meta}</div></li>')
+
+
+def write_collections(d):
+    made = []
+    cols = d.get("collections", [])
+    for col in cols:
+        section = col["section"]
+        (ROOT / section).mkdir(exist_ok=True)
+        groups = [(g["title"], group_rows(g, d)) for g in col["groups"]]
+        counts = {g["title"]: g.get("count") for g in col["groups"]}  # a group may state its own count
+        anchor = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")  # noqa: E731
+        jump = "".join(f'<a href="#{anchor(t)}">{e(t)} <b>{counts[t] or len(rows)}</b></a>' for t, rows in groups)
+        blocks = "".join(f'<section class="group" id="{anchor(t)}"><h2>{e(t)}</h2><ul class="articles rows">'
+                         f'{"".join(row_html(r) for r in rows)}</ul></section>' for t, rows in groups)
+        others = "".join(collection_tile(o, "../") for o in cols if o["section"] == section and o is not col)
+        body = f"""<p class="crumb"><a href="../">Home</a> / <a href="../#{section}">{SECTION_NAMES[section]}</a> / {e(col["name"])}</p>
+<section class="pub-hero">
+  <div>
+    <p class="eyebrow">{e(col.get("kicker", ""))}</p>
+    <h1>{e(col["name"])}</h1>
+    <p class="lede">{e(col.get("blurb", ""))}</p>
+    <nav class="jump" aria-label="On this page">{jump}</nav>
+  </div>
+  <img src="../assets/covers/{e(col["slug"])}.svg" alt="" width="800" height="450">
+</section>
+{blocks}
+<p class="sub-h">More in {SECTION_NAMES[section].lower()}</p>
+<div class="pubs">{others}</div>"""
+        path = f'{section}/{col["slug"]}.html'
+        (ROOT / path).write_text(page(f'{col["name"]} | Akshay Sharma', f'Akshay Sharma: {col["name"]}. {col.get("blurb", "")}',
+                                      path, body, current=section), encoding="utf-8")
+        made.append(path)
+    return made
+
+
 def main():
     d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     blocks = {
         "runlog": "".join(f'<li><time>{e(r["date"])}</time><span>{e(r["text"])}</span></li>' for r in d["runlog"]),
-        "research-cards": "".join(card(c) for c in d["research_cards"]),
+        "research-cards": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "research"),
         "bench": "".join(bench(b) for b in d["benchmarks"]),
         "outlet-cards": "".join(tile(c) for c in d["outlet_cards"]),
-        "speaking-cards": "".join(card(c) for c in d["speaking_cards"]),
-        "service-cards": "".join(card(c) for c in d["service_cards"]),
+        "community-tiles": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "community"),
     }
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     for name, body in blocks.items():
@@ -219,8 +292,8 @@ def main():
             raise SystemExit(f"marker gen:{name} not found in index.html")
         home = pattern.sub(lambda m: m.group(1) + body + m.group(2), home)
     (ROOT / "index.html").write_text(home, encoding="utf-8")
-    made = write_pages(d["outlet_cards"])
-    print(f"index.html and {len(made)} pages under writing/ updated from data.json")
+    made = write_pages(d["outlet_cards"]) + write_collections(d)
+    print(f"index.html and {len(made)} pages (writing/, research/, community/) updated from data.json")
 
 
 if __name__ == "__main__":
