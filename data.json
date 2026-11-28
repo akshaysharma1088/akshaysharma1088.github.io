@@ -3,6 +3,22 @@
   "runlog": [
     {
       "date": "Nov 2026",
+      "text": "DataRanger 0.8.0 writes a proven fix to a Snowflake clone and checks it there; first run on a real Snowflake account"
+    },
+    {
+      "date": "Nov 2026",
+      "text": "DataRanger and pipeverify pass 11,000 downloads on PyPI"
+    },
+    {
+      "date": "Nov 2026",
+      "text": "Published on HackerNoon: Enforcing Data Contracts and Lineage in Python"
+    },
+    {
+      "date": "Nov 2026",
+      "text": "Published on the Salesforce Engineering Blog: 5 Lessons in AI Context Engineering"
+    },
+    {
+      "date": "Nov 2026",
       "text": "Ranked #3 Top AI Writer on HackerNoon"
     },
     {
@@ -157,7 +173,7 @@
     {
       "name": "DataRanger",
       "repo": "akshaysharma1088/dataranger",
-      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. Snowflake, dbt, DuckDB, GitHub Action, MCP. OpenSSF Best Practices badge.",
+      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
       "pypi": "dataranger"
     },
@@ -211,11 +227,32 @@
   "outlet_cards": [
     {
       "kind": "Publication",
+      "name": "Salesforce Engineering Blog",
+      "url": "https://engineering.salesforce.com/",
+      "meta": "Salesforce's engineering publication",
+      "status": "Published",
+      "items": [
+        {
+          "title": "5 Lessons in AI Context Engineering: Why More Context Is Not Better",
+          "url": "https://engineering.salesforce.com/5-lessons-in-ai-context-engineering-why-more-context-is-not-better/",
+          "note": "Nov 2026"
+        }
+      ],
+      "mark": "SFE",
+      "logo": "assets/logos/salesforce-engineering.png"
+    },
+    {
+      "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "3 articles · #3 Top AI Writer, November 2026",
+      "meta": "4 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
+        {
+          "title": "Enforcing Data Contracts and Lineage in Python",
+          "url": "https://hackernoon.com/enforcing-data-contracts-and-lineage-in-python",
+          "note": "Nov 2026"
+        },
         {
           "title": "How to Evaluate Snowflake Cortex Embedding Models for Enterprise Search",
           "url": "https://hackernoon.com/how-to-evaluate-snowflake-cortex-embedding-models-for-enterprise-search",
@@ -377,6 +414,15 @@
       "items": [],
       "mark": "IEEE",
       "logo": "assets/logos/ieee-itpro.png"
+    },
+    {
+      "kind": "Journal",
+      "name": "Systems Research and Behavioral Science",
+      "meta": "Peer reviewer · Wiley",
+      "status": "Reviewer",
+      "items": [],
+      "mark": "SRBS",
+      "logo": "assets/logos/srbs.png"
     },
     {
       "kind": "Conference",
