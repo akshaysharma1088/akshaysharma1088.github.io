@@ -160,18 +160,6 @@ def iet_wiley():
     return svg("#1f5b57", "".join(out))
 
 
-def conferences():
-    """Rows of seats facing a lit stage."""
-    out = ['<path d="M130 120 Q400 20 670 120 V150 H130 Z" fill="#f4c95d"/>']
-    for r in range(6):
-        n = 9 + r
-        for c in range(n):
-            x = 400 + (c - (n - 1) / 2) * (52 + r * 1.5)
-            y = 200 + r * 40
-            out.append(f'<circle cx="{x:.0f}" cy="{y}" r="{11 + r * 0.8:.1f}" fill="#f6dccd" opacity="{0.45 + r * 0.09:.2f}"/>')
-    return svg("#7a3421", "".join(out))
-
-
 def preprints():
     """A stack of working papers."""
     out = []
@@ -229,7 +217,7 @@ def memberships():
 
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
           "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "dzone": dzone,
-          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "conferences": conferences,
+          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
           "memberships": memberships}
 
