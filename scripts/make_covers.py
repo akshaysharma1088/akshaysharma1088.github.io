@@ -231,9 +231,25 @@ def open_source():
     return svg("#10201a", "".join(out))
 
 
+def springer():
+    """A journal article opening into branching ideas."""
+    out = ['<rect x="250" y="60" width="300" height="330" rx="12" fill="#fbf7ec"/>',
+           '<rect x="284" y="96" width="190" height="14" rx="7" fill="#1d4f3a"/>']
+    for k in range(5):
+        out.append(f'<rect x="284" y="{138 + k * 26}" width="{232 - (k % 3) * 36}" height="8" rx="4" fill="#18201d" opacity=".45"/>')
+    nodes = [(330, 300), (400, 270), (470, 300), (400, 340)]
+    for a, b in [(0, 1), (1, 2), (1, 3), (0, 3), (2, 3)]:
+        out.append(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]}" x2="{nodes[b][0]}" y2="{nodes[b][1]}" stroke="#1d4f3a" stroke-width="3" opacity=".6"/>')
+    for i, (x, y) in enumerate(nodes):
+        out.append(f'<circle cx="{x}" cy="{y}" r="{11 if i == 1 else 8}" fill="{"#f4c95d" if i == 1 else "#1d4f3a"}"/>')
+    out.append('<path d="M150 90 q-40 0 -40 40 v190 q0 40 40 40" fill="none" stroke="#9bd3b4" stroke-width="10" stroke-linecap="round"/>')
+    out.append('<path d="M650 90 q40 0 40 40 v190 q0 40 -40 40" fill="none" stroke="#9bd3b4" stroke-width="10" stroke-linecap="round"/>')
+    return svg("#1d4f3a", "".join(out))
+
+
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
           "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "dzone": dzone,
-          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley,
+          "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "springer": springer,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
           "memberships": memberships, "open-source": open_source}
 

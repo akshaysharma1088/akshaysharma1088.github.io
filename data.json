@@ -67,6 +67,22 @@
       "logo": "assets/logos/iet.png"
     },
     {
+      "kind": "Journal",
+      "name": "Discover Artificial Intelligence",
+      "url": "https://doi.org/10.1007/s44163-026-02957-8",
+      "meta": "Springer Nature · Open access · 2026",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Responsible credit line increase using fairness aware explainable and governed machine learning for lending systems",
+          "url": "https://doi.org/10.1007/s44163-026-02957-8",
+          "note": "DOI 10.1007/s44163-026-02957-8 · A. Sharma, G. Sharma"
+        }
+      ],
+      "mark": "SPR",
+      "logo": "assets/logos/springer.png"
+    },
+    {
       "kind": "Conference",
       "name": "IEEE CCWC 2027",
       "url": "https://ieee-ccwc.org/",
@@ -517,10 +533,35 @@
       "name": "TAIMMA 2027",
       "url": "https://www.taimma-conf.org/",
       "meta": "Technical Program Committee · Springer CCIS",
-      "status": "4 papers reviewed",
+      "status": "8 papers reviewed",
       "items": [],
       "mark": "TAIMMA",
       "logo": "assets/logos/taimma.png"
+    },
+    {
+      "kind": "Volunteering",
+      "name": "IET Codes and Guidance",
+      "meta": "Institution of Engineering and Technology · 2026",
+      "status": "Volunteer",
+      "items": [
+        {
+          "title": "Review of The Application of Artificial Intelligence in Functional Safety",
+          "url": "",
+          "note": ""
+        },
+        {
+          "title": "Knowledge-sharing call with the Codes and Guidance team",
+          "url": "",
+          "note": ""
+        },
+        {
+          "title": "Proposal for a Code of Practice for the Safe Deployment of AI Agents that Act on Production Data",
+          "url": "",
+          "note": ""
+        }
+      ],
+      "mark": "IET",
+      "logo": "assets/logos/iet.png"
     },
     {
       "kind": "Hackathons",
@@ -670,8 +711,8 @@
       "section": "research",
       "slug": "iet-wiley",
       "name": "IET and Wiley",
-      "kicker": "Journal article · Reviews · Membership",
-      "blurb": "A journal article in IET Software, peer review for a Wiley journal, and IET membership.",
+      "kicker": "Journal article · Reviews · Volunteering · Membership",
+      "blurb": "A journal article in IET Software, peer review for a Wiley journal, volunteering for the IET Codes and Guidance team, and IET membership.",
       "groups": [
         {
           "title": "Journal articles",
@@ -692,6 +733,16 @@
           ]
         },
         {
+          "title": "Volunteering",
+          "from": [
+            [
+              "service_cards",
+              "IET Codes and Guidance"
+            ]
+          ],
+          "tag": "Volunteer"
+        },
+        {
           "title": "Membership",
           "from": [
             [
@@ -701,6 +752,24 @@
           ],
           "match": "IET",
           "tag": "Member"
+        }
+      ]
+    },
+    {
+      "section": "research",
+      "slug": "springer",
+      "name": "Springer Nature",
+      "kicker": "Journal article",
+      "blurb": "An open-access article in Discover Artificial Intelligence on responsible credit line increase.",
+      "groups": [
+        {
+          "title": "Journal articles",
+          "from": [
+            [
+              "research_cards",
+              "Discover Artificial Intelligence"
+            ]
+          ]
         }
       ]
     },
@@ -768,8 +837,8 @@
       "section": "community",
       "slug": "peer-review",
       "name": "Peer review",
-      "kicker": "Journals · Conferences",
-      "blurb": "Reviewing for IEEE and Wiley journals and a conference program committee.",
+      "kicker": "Journals · Conferences · Guidance",
+      "blurb": "Reviewing for IEEE and Wiley journals, a conference program committee, and an IET guidance document.",
       "groups": [
         {
           "title": "Journals and magazines",
@@ -796,6 +865,16 @@
               "TAIMMA 2027"
             ]
           ]
+        },
+        {
+          "title": "Guidance and standards",
+          "from": [
+            [
+              "service_cards",
+              "IET Codes and Guidance"
+            ]
+          ],
+          "tag": "Volunteer"
         }
       ]
     },
