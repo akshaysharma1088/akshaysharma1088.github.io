@@ -264,6 +264,23 @@
   "outlet_cards": [
     {
       "kind": "Publication",
+      "name": "IET EngX Community Insights",
+      "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
+      "meta": "1 article · The IET's EngX community",
+      "status": "Published",
+      "items": [
+        {
+          "title": "I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.",
+          "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
+          "note": "Dec 2026"
+        }
+      ],
+      "mark": "IET",
+      "slug": "iet-engx",
+      "blurb": "Why a data repair agent should fix only what the source can prove."
+    },
+    {
+      "kind": "Publication",
       "name": "Salesforce Engineering Blog",
       "url": "https://engineering.salesforce.com/",
       "meta": "Salesforce's engineering publication",

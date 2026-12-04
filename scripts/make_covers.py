@@ -247,8 +247,23 @@ def springer():
     return svg("#1d4f3a", "".join(out))
 
 
+def iet_engx():
+    """Two near-identical rows, one ringed: the fix that needs proof."""
+    out = []
+    for i in range(6):
+        y = 70 + i * 52
+        w = 360 - i * 18
+        out.append(f'<rect x="150" y="{y}" width="{w}" height="26" rx="13" fill="#ffffff" opacity="{0.25 + i * 0.05:.2f}"/>')
+    out.append('<rect x="150" y="174" width="360" height="26" rx="13" fill="#f4c95d"/>')
+    out.append('<rect x="150" y="226" width="342" height="26" rx="13" fill="#f4c95d" opacity=".55"/>')
+    out.append('<ellipse cx="330" cy="200" rx="205" ry="48" fill="none" stroke="#ffffff" stroke-width="5"/>')
+    out.append('<circle cx="640" cy="225" r="58" fill="none" stroke="#9bd3b4" stroke-width="10"/>')
+    out.append('<path d="M612 226 l20 20 l40 -46" fill="none" stroke="#9bd3b4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg("#12355b", "".join(out))
+
+
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
-          "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "dzone": dzone,
+          "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "iet-engx": iet_engx, "dzone": dzone,
           "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "springer": springer,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
           "memberships": memberships, "open-source": open_source}
