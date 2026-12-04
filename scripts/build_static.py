@@ -160,8 +160,9 @@ def page(title, description, path, body, current="writing"):
 
 
 def article_row(it, source=None):
-    src = f'<span class="src">{e(source)} · <a href="{e(it["url"])}">Read the article ↗</a></span>' if source else \
-          f'<span class="src"><a href="{e(it["url"])}">Read the article ↗</a></span>'
+    listen = f' · <a href="{e(it["listen"])}">Listen on Spotify ↗</a>' if it.get("listen") else ""
+    src = f'<span class="src">{e(source)} · <a href="{e(it["url"])}">Read the article ↗</a>{listen}</span>' if source else \
+          f'<span class="src"><a href="{e(it["url"])}">Read the article ↗</a>{listen}</span>'
     return (f'<li><span class="when">{e(it.get("note", ""))}</span><div><h2>{link(it["url"], it["title"])}</h2>'
             f'{src}</div></li>')
 
