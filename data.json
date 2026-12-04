@@ -3,6 +3,10 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "Published on DEV Community: Prove It or Page Me, a hands-on DataRanger tutorial"
+    },
+    {
+      "date": "Dec 2026",
       "text": "Conf42 Chaos Engineering 2026 talk goes live with video and slides"
     },
     {
@@ -432,6 +436,11 @@
       "status": "Published",
       "items": [
         {
+          "title": "Prove It or Page Me: Fixing Bad Data Only When the Source Agrees",
+          "url": "https://dev.to/akshaysharma10/prove-it-or-page-me-fixing-bad-data-only-when-the-source-agrees-10dj",
+          "note": "Dec 2026"
+        },
+        {
           "title": "Beyond Sentiment: Customer Intelligence with Snowflake Cortex AI and Streamlit",
           "url": "https://dev.to/akshaysharma10/beyond-sentiment-customer-intelligence-with-snowflake-cortex-ai-and-streamlit-280m",
           "note": "Nov 2026"
@@ -440,7 +449,7 @@
       "mark": "DEV",
       "logo": "assets/logos/dev.png",
       "slug": "dev-community",
-      "blurb": "Hands-on builds with Snowflake Cortex AI and Streamlit."
+      "blurb": "Hands-on builds: DataRanger tutorial, Snowflake Cortex AI and Streamlit."
     },
     {
       "kind": "Publication",
