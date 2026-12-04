@@ -2,6 +2,26 @@
   "_how_to_edit": "Edit this file to update the site; every list renders in the order written. Placards: research_cards, outlet_cards, speaking_cards and service_cards each hold cards with kind, name, meta, status, optional url and wide, and items (title, url, note). Then run python3 scripts/build_static.py so index.html's static copy, which search engines read, matches. Each card shows its logo from the `logo` path (assets/logos/*.png) when that file exists, and otherwise a badge with the short `mark` text. Each outlet card also has a `slug` (its page is writing/<slug>.html and its picture assets/covers/<slug>.svg), a one-line `blurb`, and optionally `external: true` when it only links out to a profile. `collections` are the picture tiles in the Research and Community sections; each has its own page (research/<slug>.html or community/<slug>.html) made of `groups`. A group pulls its rows from the cards named in `from` (optionally filtered by `match` on the item title or `match_note` on its note), or lists its own `rows`. Each entry in `benchmarks` has a `category` (tool, benchmark or code) that decides its group on research/open-source.html.",
   "runlog": [
     {
+      "date": "Dec 2026",
+      "text": "Conf42 Chaos Engineering 2026 talk goes live with video and slides"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on the IET EngX Community Insights: I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop."
+    },
+    {
+      "date": "Dec 2026",
+      "text": "DataRanger listed in HOL Guard; pipeverify 0.4.0 released"
+    },
+    {
+      "date": "Nov 2026",
+      "text": "DataRanger 0.9.0 released; DataRanger and pipeverify pass 12,000 downloads on PyPI"
+    },
+    {
+      "date": "Nov 2026",
+      "text": "Published in Springer Nature's Discover Artificial Intelligence: Responsible credit line increase"
+    },
+    {
       "date": "Nov 2026",
       "text": "DataRanger 0.8.0 writes a proven fix to a Snowflake clone and checks it there; first run on a real Snowflake account"
     },
@@ -462,14 +482,19 @@
     {
       "kind": "Conference",
       "name": "Conf42 Chaos Engineering 2026",
-      "url": "https://www.conf42.com/",
+      "url": "https://www.conf42.com/Chaos_Engineering_2026_Akshay_Sharma_agents_pipelines_monitors",
       "meta": "Online · December 2, 2026",
-      "status": "Talk",
+      "status": "Talk online",
       "items": [
         {
           "title": "Your Monitors Approved Every Bad Fix: What Happened When AI Agents Repaired 64 Broken Pipelines",
-          "url": "",
-          "note": "Pre-recorded talk"
+          "url": "https://www.conf42.com/Chaos_Engineering_2026_Akshay_Sharma_agents_pipelines_monitors",
+          "note": "Talk page with slides"
+        },
+        {
+          "title": "Watch the recorded talk",
+          "url": "https://youtu.be/WCo-VsOpZ3Y",
+          "note": "Video"
         }
       ],
       "mark": "C42",
