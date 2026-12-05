@@ -80,9 +80,15 @@ def count(c):
     return f"{n} article" + ("" if n == 1 else "s")
 
 
+def cover_src(slug, up=""):
+    """A photo cover (assets/covers/<slug>.webp) wins over the generated SVG when it exists."""
+    ext = "webp" if (ROOT / "assets" / "covers" / f"{slug}.webp").exists() else "svg"
+    return f"{up}assets/covers/{slug}.{ext}"
+
+
 def tile(c, up=""):
     """One publication as a picture tile. `up` is '../' on pages inside writing/."""
-    cover = f'{up}assets/covers/{c["slug"]}.svg'
+    cover = cover_src(c["slug"], up)
     if c.get("external"):
         href, kind, more = c["url"], "Author profile", "Open the profile ↗"
     else:
@@ -182,7 +188,7 @@ def write_pages(cards):
     <p class="lede">{e(c.get("blurb", ""))}</p>
     <a class="btn" href="{e(c["url"])}">Visit {e(c["name"])} ↗</a>
   </div>
-  <img src="../assets/covers/{e(c["slug"])}.svg" alt="" width="800" height="450">
+  <img src="{e(cover_src(c["slug"], "../"))}" alt="" width="800" height="450">
 </section>
 <ul class="articles">{"".join(article_row(it) for it in items)}</ul>
 <p class="sub-h">More writing</p>
@@ -210,7 +216,7 @@ SECTION_NAMES = {"research": "Research", "community": "Community"}
 
 def collection_tile(col, up=""):
     return (f'<a class="pub" href="{up}{col["section"]}/{e(col["slug"])}.html">'
-            f'<img src="{up}assets/covers/{e(col["slug"])}.svg" alt="" width="800" height="450" loading="lazy">'
+            f'<img src="{e(cover_src(col["slug"], up))}" alt="" width="800" height="450" loading="lazy">'
             f'<div class="pub-body"><span class="kind">{e(col.get("kicker", ""))}</span><h3>{e(col["name"])}</h3>'
             f'<p>{e(col.get("blurb", ""))}</p><span class="more">Open →</span></div></a>')
 
@@ -316,7 +322,7 @@ def write_collections(d):
     <nav class="jump" aria-label="On this page">{jump}</nav>
     {extra}
   </div>
-  <img src="../assets/covers/{e(col["slug"])}.svg" alt="" width="800" height="450">
+  <img src="{e(cover_src(col["slug"], "../"))}" alt="" width="800" height="450">
 </section>
 {blocks}
 <p class="sub-h">More in {SECTION_NAMES[section].lower()}</p>
