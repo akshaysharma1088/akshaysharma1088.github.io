@@ -505,6 +505,11 @@
           "title": "Watch the recorded talk",
           "url": "https://youtu.be/WCo-VsOpZ3Y",
           "note": "Video"
+        },
+        {
+          "title": "Speaker certificate",
+          "url": "https://certified.fyi/c/XDccW0nU-RMGqa8R3-HPys0oEm-iZA0TEbH",
+          "note": "Verifiable Open Badge issued by Conf42"
         }
       ],
       "mark": "C42",
