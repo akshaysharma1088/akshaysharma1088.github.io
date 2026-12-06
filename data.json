@@ -3,6 +3,14 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "Published on HackerNoon: Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "DataRanger 0.9.1 released: catches errors that cancel inside a day's sums"
+    },
+    {
+      "date": "Dec 2026",
       "text": "Published on DEV Community: Prove It or Page Me, a hands-on DataRanger tutorial"
     },
     {
@@ -325,9 +333,14 @@
       "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "4 articles · #3 Top AI Writer, November 2026",
+      "meta": "5 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
+        {
+          "title": "Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots",
+          "url": "https://hackernoon.com/validating-teradata-to-snowflake-migrations-with-replayable-s3-snapshots",
+          "note": "Dec 2026"
+        },
         {
           "title": "Enforcing Data Contracts and Lineage in Python",
           "url": "https://hackernoon.com/enforcing-data-contracts-and-lineage-in-python",
@@ -493,7 +506,7 @@
       "kind": "Conference",
       "name": "Conf42 Chaos Engineering 2026",
       "url": "https://www.conf42.com/Chaos_Engineering_2026_Akshay_Sharma_agents_pipelines_monitors",
-      "meta": "Online · December 2, 2026",
+      "meta": "Online · December 3, 2026",
       "status": "Talk online",
       "items": [
         {
