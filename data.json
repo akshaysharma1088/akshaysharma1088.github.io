@@ -296,6 +296,23 @@
   "outlet_cards": [
     {
       "kind": "Publication",
+      "name": "O'Reilly Radar",
+      "url": "https://www.oreilly.com/radar/your-ai-agent-inherits-every-shortcut-in-your-data-platform/",
+      "meta": "1 article · O'Reilly Media's technology publication",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Your AI Agent Inherits Every Shortcut in Your Data Platform",
+          "url": "https://www.oreilly.com/radar/your-ai-agent-inherits-every-shortcut-in-your-data-platform/",
+          "note": "Dec 2026"
+        }
+      ],
+      "mark": "OR",
+      "slug": "oreilly-radar",
+      "blurb": "Bronze, Silver and Gold as trust boundaries for the data an AI agent uses as context."
+    },
+    {
+      "kind": "Publication",
       "name": "IET EngX Community Insights",
       "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
       "meta": "1 article · The IET's EngX community",
