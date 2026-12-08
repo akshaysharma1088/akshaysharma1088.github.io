@@ -389,9 +389,14 @@
       "kind": "Publication",
       "name": "Snowflake Builders Blog",
       "url": "https://medium.com/snowflake",
-      "meta": "3 articles · Snowflake's community blog on Medium",
+      "meta": "4 articles · Snowflake's community blog on Medium",
       "status": "Published",
       "items": [
+        {
+          "title": "Three Selects and a Clone: Letting an Agent Repair a Snowflake Table Without Touching It",
+          "url": "https://medium.com/snowflake/three-selects-and-a-clone-letting-an-agent-repair-a-snowflake-table-without-touching-it-4217b32773c5",
+          "note": "Dec 2026"
+        },
         {
           "title": "Snowflake Is Moving the Database Boundary: Why Postgres, Openflow and Agents Matter More Together",
           "url": "https://medium.com/snowflake/snowflake-is-moving-the-database-boundary-why-postgres-openflow-and-agents-matter-more-together-a2331da1a745",
