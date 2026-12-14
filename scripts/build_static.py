@@ -337,7 +337,7 @@ def write_collections(d):
 def main():
     d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     blocks = {
-        "runlog": "".join(f'<li><time>{e(r["date"])}</time><span>{e(r["text"])}</span></li>' for r in d["runlog"]),
+        "runlog": "".join(f'<li{" class=\"more\"" if i >= 5 else ""}><time>{e(r["date"])}</time><span>{e(r["text"])}</span></li>' for i, r in enumerate(d["runlog"])),
         "research-cards": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "research"),
         "outlet-cards": "".join(tile(c) for c in d["outlet_cards"]),
         "community-tiles": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "community"),
