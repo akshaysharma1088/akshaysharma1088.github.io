@@ -11,6 +11,14 @@
     },
     {
       "date": "Dec 2026",
+      "text": "Published on DEV Community: I opened eight small issues on my open-source project. The first was merged within the hour."
+    },
+    {
+      "date": "Dec 2026",
+      "text": "DataRanger 0.9.2 released: Ranger Zero answers questions on the documentation site, and a scheduled patrol example for GitLab CI"
+    },
+    {
+      "date": "Dec 2026",
       "text": "Published on O'Reilly Radar: Your AI Agent Inherits Every Shortcut in Your Data Platform"
     },
     {
@@ -486,6 +494,11 @@
       "meta": "Author profile",
       "status": "Published",
       "items": [
+        {
+          "title": "I opened eight small issues on my open-source project. The first was merged within the hour.",
+          "url": "https://dev.to/akshaysharma10/i-opened-eight-small-issues-on-my-open-source-project-the-first-was-merged-within-the-hour-3bn6",
+          "note": "Dec 2026"
+        },
         {
           "title": "Prove It or Page Me: Fixing Bad Data Only When the Source Agrees",
           "url": "https://dev.to/akshaysharma10/prove-it-or-page-me-fixing-bad-data-only-when-the-source-agrees-10dj",
