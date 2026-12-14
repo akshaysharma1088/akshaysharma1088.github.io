@@ -183,7 +183,7 @@
     {
       "kind": "Research",
       "name": "Preprints",
-      "meta": "9 papers · posted on SSRN and ResearchGate · 2026",
+      "meta": "8 papers · posted on SSRN and ResearchGate · 2026",
       "status": "Preprint",
       "wide": true,
       "items": [
@@ -191,11 +191,6 @@
           "title": "LEGATO: Agentic Large Language Model Translation of Legacy ETL Workflows to Modern Dataflow Code with Test-Based Semantic Verification",
           "url": "https://doi.org/10.13140/RG.2.2.35761.34403",
           "note": "ResearchGate"
-        },
-        {
-          "title": "Fix or Page? Silent Harm and Safe Escalation When LLM Agents Remediate Data Pipeline Incidents",
-          "url": "https://doi.org/10.2139/ssrn.7641619",
-          "note": "SSRN"
         },
         {
           "title": "When the Rules Collide: Explainability, Fairness, and Model Risk Governance in Credit Machine Learning",
@@ -906,7 +901,7 @@
       "slug": "preprints",
       "name": "Preprints",
       "kicker": "SSRN · ResearchGate",
-      "blurb": "Nine working papers on AI agents, data platforms and credit risk.",
+      "blurb": "Eight working papers on AI agents, data platforms and credit risk.",
       "groups": [
         {
           "title": "On SSRN",
