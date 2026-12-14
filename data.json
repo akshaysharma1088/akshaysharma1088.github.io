@@ -897,35 +897,6 @@
       ]
     },
     {
-      "section": "research",
-      "slug": "preprints",
-      "name": "Preprints",
-      "kicker": "SSRN · ResearchGate",
-      "blurb": "Eight working papers on AI agents, data platforms and credit risk.",
-      "groups": [
-        {
-          "title": "On SSRN",
-          "from": [
-            [
-              "research_cards",
-              "Preprints"
-            ]
-          ],
-          "match_note": "SSRN"
-        },
-        {
-          "title": "On ResearchGate",
-          "from": [
-            [
-              "research_cards",
-              "Preprints"
-            ]
-          ],
-          "match_note": "ResearchGate"
-        }
-      ]
-    },
-    {
       "section": "community",
       "slug": "speaking",
       "name": "Speaking",
