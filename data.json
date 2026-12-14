@@ -3,6 +3,26 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "DataRanger 0.9.3 released, with seven outside contributors credited in the changelog"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Invited to give an IET AI Network webinar on DataRanger, February 9, 2027"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on O'Reilly Radar: Your AI Agent Inherits Every Shortcut in Your Data Platform"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published in the Snowflake Builders Blog: Three Selects and a Clone"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Paper accepted at Springer TAIMMA 2027: Green Jobs, Wrong Data"
+    },
+    {
+      "date": "Dec 2026",
       "text": "Published on HackerNoon: Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots"
     },
     {
@@ -525,6 +545,22 @@
       "logo": "assets/logos/taimma.png"
     },
     {
+      "kind": "Webinar",
+      "name": "IET AI Network webinar",
+      "url": "https://events.theiet.org/events/dataranger-building-an-ai-agent-that-only-repairs-data-it-can-prove/",
+      "meta": "Online · February 9, 2027 · The IET",
+      "status": "Upcoming",
+      "items": [
+        {
+          "title": "DataRanger: Building an AI Agent That Only Repairs Data It Can Prove",
+          "url": "https://events.theiet.org/events/dataranger-building-an-ai-agent-that-only-repairs-data-it-can-prove/",
+          "note": "Registration on the IET events page"
+        }
+      ],
+      "mark": "IET",
+      "logo": "assets/logos/iet.png"
+    },
+    {
       "kind": "Conference",
       "name": "Conf42 Chaos Engineering 2026",
       "url": "https://www.conf42.com/Chaos_Engineering_2026_Akshay_Sharma_agents_pipelines_monitors",
@@ -907,6 +943,10 @@
             [
               "speaking_cards",
               "TAIMMA 2027"
+            ],
+            [
+              "speaking_cards",
+              "IET AI Network webinar"
             ],
             [
               "speaking_cards",
