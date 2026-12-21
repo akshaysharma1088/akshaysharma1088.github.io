@@ -3,6 +3,10 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "DataRanger 0.9.5 released: reads MySQL, MariaDB, SQLite and Excel, with all 13 changes from outside contributors"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger and pipeverify pass 18,000 downloads on PyPI, and DataRanger reaches 28 contributors"
     },
     {
@@ -256,7 +260,7 @@
     {
       "name": "DataRanger",
       "repo": "akshaysharma1088/dataranger",
-      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, GitHub Action, MCP. OpenSSF Best Practices badge.",
+      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, MySQL, SQLite, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
       "pypi": "dataranger",
       "category": "tool"
