@@ -1074,6 +1074,27 @@
       ]
     },
     {
+      "section": "community",
+      "slug": "media",
+      "name": "Media coverage and interviews",
+      "kicker": "Interviews · Coverage",
+      "more": "See interviews and coverage →",
+      "blurb": "Interviews and coverage of my work on AI agents and data engineering.",
+      "groups": [
+        {
+          "title": "Interviews",
+          "rows": [
+            {
+              "title": "Commit History: Akshay Sharma on Data Governance, AI Agents, and Why Judgment is the Future of Engineering",
+              "url": "https://hackernoon.com/commit-history-akshay-sharma-on-data-governance-ai-agents-and-why-judgment-is-the-future-of-engineering",
+              "tag": "Interview",
+              "meta": "HackerNoon · Commit History series · Dec 2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "section": "research",
       "slug": "open-source",
       "name": "Open source",

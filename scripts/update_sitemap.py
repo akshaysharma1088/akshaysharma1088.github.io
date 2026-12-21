@@ -32,6 +32,7 @@ SOURCES = {  # page URL -> files whose changes count as a change to that page
     "https://akshaysharma1088.github.io/community/peer-review.html": ["community/peer-review.html"],
     "https://akshaysharma1088.github.io/community/judging.html": ["community/judging.html"],
     "https://akshaysharma1088.github.io/community/memberships.html": ["community/memberships.html"],
+    "https://akshaysharma1088.github.io/community/media.html": ["community/media.html"],
 }
 
 
