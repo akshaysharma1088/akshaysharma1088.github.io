@@ -20,7 +20,7 @@ def tag_class(status):
         return "tag pub"
     if status == "Preprint":
         return "tag pre"
-    if status == "Accepted":
+    if status in ("Accepted", "Presented"):
         return "tag acc"
     if re.search("keynote|talk", status, re.I):
         return "tag inv"

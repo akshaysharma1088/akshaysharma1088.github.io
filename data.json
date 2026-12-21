@@ -169,8 +169,8 @@
     {
       "kind": "Conference",
       "name": "ISASF 2026",
-      "meta": "IEEE conference · Co-authored paper",
-      "status": "Accepted",
+      "meta": "IEEE conference · Sydney, Australia · November 19, 2026 · Co-authored paper",
+      "status": "Presented",
       "items": [
         {
           "title": "Risk-Aware Self-Healing Cloud Infrastructure Using Agentic AI and Policy-Based Remediation for Regulated Financial Systems",
@@ -184,8 +184,8 @@
     {
       "kind": "Conference",
       "name": "IIPEM 2026",
-      "meta": "IEEE conference · Co-authored paper",
-      "status": "Accepted",
+      "meta": "IEEE conference · Singapore · November 26, 2026 · Co-authored paper",
+      "status": "Presented",
       "items": [
         {
           "title": "Risk-Aware FinOps Optimization Using Machine Learning in Regulated Multi-Cloud Environments",
