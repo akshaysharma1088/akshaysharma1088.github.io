@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akshay Sharma | Salesforce — Data Engineering &amp; Applied AI</title>
-<meta name="description" content="Akshay Sharma, Lead Member of Technical Staff at Salesforce and IEEE Senior Member. 15+ years in data engineering. Research, open benchmarks and writing on AI agents that keep production data correct.">
+<meta name="description" content="Akshay Sharma, IEEE Senior Member and data engineer at Salesforce. Open-source tools, benchmarks and writing on AI agents that keep production data correct.">
 <meta name="author" content="Akshay Sharma">
 <meta name="google-site-verification" content="96oeZNiyY7NxDpmcFTUZBEuGxvXoix7JNh3kuWcotcQ" />
 <link rel="canonical" href="https://akshaysharma1088.github.io/">
@@ -277,6 +277,24 @@
    }
   },
   {
+   "@type": "SoftwareApplication",
+   "name": "DataRanger",
+   "description": "Open-source tool that patrols data tables, checks each proposed fix against the source, and applies only the fixes it can prove.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Any (Python 3.10 or later)",
+   "url": "https://github.com/akshaysharma1088/dataranger",
+   "downloadUrl": "https://pypi.org/project/dataranger/",
+   "license": "https://opensource.org/licenses/MIT",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://akshaysharma1088.github.io/#person"
+   }
+  },
+  {
    "@type": "SoftwareSourceCode",
    "name": "ETL-TransBench",
    "description": "32 legacy ETL translation tasks with executable oracles.",
@@ -453,6 +471,8 @@ nav a:hover { color: var(--ink); }
 .hero h1.eyebrow { font-family: var(--mono); font-weight: 400; font-size: 13px; line-height: 1.4; letter-spacing: .06em; margin: 0 0 18px; }
 .hero .hero-title { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 5.2vw, 56px); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; color: inherit; }
 .hero .hero-title em { font-style: italic; color: var(--gold); }
+.hero p.for-whom { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin: 18px 0 0; }
+.try { font-family: var(--mono); font-size: 14px; background: var(--ink); color: var(--paper, #fff); padding: 14px 18px; border-radius: 8px; overflow-x: auto; margin: 0 0 18px; max-width: 40em; }
 .hero p.lead { font-size: 19px; color: var(--ink-2); max-width: 36em; margin: 24px 0 0; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--ink); }
@@ -621,11 +641,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <section class="hero">
       <div>
-        <h1 class="eyebrow">Akshay Sharma · Data engineering · Applied AI research</h1>
-        <p class="hero-title">I build data platforms, and study how AI agents can change production data <em>without breaking it.</em></p>
+        <p class="eyebrow">Akshay Sharma · Data engineering · Applied AI research</p>
+        <h1 class="hero-title">I build data platforms, and study how AI agents can change production data <em>without breaking it.</em></h1>
         <p class="lead">Lead Member of Technical Staff at Salesforce, on the Customer Data Graphs team. Over 15 years in banking, retail and healthcare, including principal data engineering roles at Discover and Capital One. I publish open benchmarks so others can test the same questions.</p>
+        <p class="for-whom">For data engineers, platform leads and conference organizers working with AI agents.</p>
         <div class="actions">
-          <a class="btn primary" href="#research">See research</a>
+          <a class="btn primary" href="#dataranger">Try DataRanger</a>
+          <a class="btn ghost" href="#research">See research</a>
           <a class="btn ghost" href="https://akshaysharma10.substack.com">Read the newsletter</a>
         </div>
       </div>
@@ -633,12 +655,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <div class="portrait"><span aria-hidden="true">AS</span><img src="profile_pic.jpg" alt="Akshay Sharma" onerror="this.remove()"></div>
         <div class="runlog collapsed" id="runlog-box">
           <h2><span>Recent runs</span><b>● active</b></h2>
-          <ol id="runlog"><!-- gen:runlog --><li><time>Dec 2026</time><span>DataRanger 0.9.3 released, with seven outside contributors credited in the changelog</span></li><li><time>Dec 2026</time><span>Invited to give an IET AI Network webinar on DataRanger, February 9, 2027</span></li><li><time>Dec 2026</time><span>Published on DEV Community: I opened eight small issues on my open-source project. The first was merged within the hour.</span></li><li><time>Dec 2026</time><span>DataRanger 0.9.2 released: Ranger Zero answers questions on the documentation site, and a scheduled patrol example for GitLab CI</span></li><li><time>Dec 2026</time><span>Published on O&#x27;Reilly Radar: Your AI Agent Inherits Every Shortcut in Your Data Platform</span></li><li class="more"><time>Dec 2026</time><span>Published in the Snowflake Builders Blog: Three Selects and a Clone</span></li><li class="more"><time>Dec 2026</time><span>Paper accepted at Springer TAIMMA 2027: Green Jobs, Wrong Data</span></li><li class="more"><time>Dec 2026</time><span>Published on HackerNoon: Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots</span></li><li class="more"><time>Dec 2026</time><span>DataRanger 0.9.1 released: catches errors that cancel inside a day&#x27;s sums</span></li><li class="more"><time>Dec 2026</time><span>Published on DEV Community: Prove It or Page Me, a hands-on DataRanger tutorial</span></li><li class="more"><time>Dec 2026</time><span>Conf42 Chaos Engineering 2026 talk goes live with video and slides</span></li><li class="more"><time>Dec 2026</time><span>Published on the IET EngX Community Insights: I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.</span></li><li class="more"><time>Dec 2026</time><span>DataRanger listed in HOL Guard; pipeverify 0.4.0 released</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.9.0 released; DataRanger and pipeverify pass 12,000 downloads on PyPI</span></li><li class="more"><time>Nov 2026</time><span>Published in Springer Nature&#x27;s Discover Artificial Intelligence: Responsible credit line increase</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.8.0 writes a proven fix to a Snowflake clone and checks it there; first run on a real Snowflake account</span></li><li class="more"><time>Nov 2026</time><span>DataRanger and pipeverify pass 11,000 downloads on PyPI</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: Enforcing Data Contracts and Lineage in Python</span></li><li class="more"><time>Nov 2026</time><span>Published on the Salesforce Engineering Blog: 5 Lessons in AI Context Engineering</span></li><li class="more"><time>Nov 2026</time><span>Ranked #3 Top AI Writer on HackerNoon</span></li><li class="more"><time>Nov 2026</time><span>DataRanger and pipeverify earn the OpenSSF Best Practices badge; dbt package released</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.5 adds Snowflake, dbt, a GitHub Action and an MCP server</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: How to Evaluate Snowflake Cortex Embedding Models for Enterprise Search</span></li><li class="more"><time>Nov 2026</time><span>Talk accepted at Conf42 Chaos Engineering 2026</span></li><li class="more"><time>Nov 2026</time><span>Published in the Snowflake Builders Blog: From Support Transcripts to Trusted AI Agents</span></li><li class="more"><time>Nov 2026</time><span>Paper accepted at IEEE CCWC 2027: Bounded Contexts or Graph Communities?</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: Benchmarking Claude Haiku, Sonnet, and Opus on 64 Broken Data Pipelines</span></li><!-- /gen:runlog --></ol>
+          <ol id="runlog"><!-- gen:runlog --><li><time>Dec 2026</time><span>Interviewed for HackerNoon&#x27;s Commit History series, on data governance, AI agents and engineering judgment</span></li><li><time>Dec 2026</time><span>DataRanger 0.9.4 released: reads Postgres directly and can page PagerDuty, with every change from outside contributors</span></li><li><time>Dec 2026</time><span>DataRanger 0.9.3 released, with seven outside contributors credited in the changelog</span></li><li><time>Dec 2026</time><span>Invited to give an IET AI Network webinar on DataRanger, February 9, 2027</span></li><li><time>Dec 2026</time><span>Published on DEV Community: I opened eight small issues on my open-source project. The first was merged within the hour.</span></li><li class="more"><time>Dec 2026</time><span>DataRanger 0.9.2 released: Ranger Zero answers questions on the documentation site, and a scheduled patrol example for GitLab CI</span></li><li class="more"><time>Dec 2026</time><span>Published on O&#x27;Reilly Radar: Your AI Agent Inherits Every Shortcut in Your Data Platform</span></li><li class="more"><time>Dec 2026</time><span>Published in the Snowflake Builders Blog: Three Selects and a Clone</span></li><li class="more"><time>Dec 2026</time><span>Paper accepted at Springer TAIMMA 2027: Green Jobs, Wrong Data</span></li><li class="more"><time>Dec 2026</time><span>Published on HackerNoon: Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots</span></li><li class="more"><time>Dec 2026</time><span>DataRanger 0.9.1 released: catches errors that cancel inside a day&#x27;s sums</span></li><li class="more"><time>Dec 2026</time><span>Published on DEV Community: Prove It or Page Me, a hands-on DataRanger tutorial</span></li><li class="more"><time>Dec 2026</time><span>Conf42 Chaos Engineering 2026 talk goes live with video and slides</span></li><li class="more"><time>Dec 2026</time><span>Published on the IET EngX Community Insights: I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.</span></li><li class="more"><time>Dec 2026</time><span>DataRanger listed in HOL Guard; pipeverify 0.4.0 released</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.9.0 released; DataRanger and pipeverify pass 12,000 downloads on PyPI</span></li><li class="more"><time>Nov 2026</time><span>Published in Springer Nature&#x27;s Discover Artificial Intelligence: Responsible credit line increase</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.8.0 writes a proven fix to a Snowflake clone and checks it there; first run on a real Snowflake account</span></li><li class="more"><time>Nov 2026</time><span>DataRanger and pipeverify pass 11,000 downloads on PyPI</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: Enforcing Data Contracts and Lineage in Python</span></li><li class="more"><time>Nov 2026</time><span>Published on the Salesforce Engineering Blog: 5 Lessons in AI Context Engineering</span></li><li class="more"><time>Nov 2026</time><span>Ranked #3 Top AI Writer on HackerNoon</span></li><li class="more"><time>Nov 2026</time><span>DataRanger and pipeverify earn the OpenSSF Best Practices badge; dbt package released</span></li><li class="more"><time>Nov 2026</time><span>DataRanger 0.5 adds Snowflake, dbt, a GitHub Action and an MCP server</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: How to Evaluate Snowflake Cortex Embedding Models for Enterprise Search</span></li><li class="more"><time>Nov 2026</time><span>Talk accepted at Conf42 Chaos Engineering 2026</span></li><li class="more"><time>Nov 2026</time><span>Published in the Snowflake Builders Blog: From Support Transcripts to Trusted AI Agents</span></li><li class="more"><time>Nov 2026</time><span>Paper accepted at IEEE CCWC 2027: Bounded Contexts or Graph Communities?</span></li><li class="more"><time>Nov 2026</time><span>Published on HackerNoon: Benchmarking Claude Haiku, Sonnet, and Opus on 64 Broken Data Pipelines</span></li><!-- /gen:runlog --></ol>
           <button type="button" class="runlog-toggle" id="runlog-toggle" aria-expanded="false">Show earlier updates</button>
         </div>
       </aside>
     </section>
   </div>
+
+  <section class="block" id="dataranger">
+    <div class="wrap block-grid">
+      <p class="block-label">Open source</p>
+      <div>
+        <h2>What does DataRanger do, and how do I try it?</h2>
+        <p class="intro">DataRanger patrols your data tables for late, duplicate and mismatched records. It tries each fix on a copy, checks the result against the source, and applies only the fixes it can prove. Everything else goes to a person, with the evidence. It is free and open source under the MIT license, and it runs on your own machine.</p>
+        <pre class="try"><code>pip install dataranger
+dataranger demo</code></pre>
+        <div class="actions" style="margin-top:0"><a class="btn primary" href="https://github.com/akshaysharma1088/dataranger">DataRanger on GitHub</a><a class="btn ghost" href="https://pypi.org/project/dataranger/">DataRanger on PyPI</a><a class="btn ghost" href="research/open-source.html">All open-source projects</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="block" id="research">
     <div class="wrap block-grid">
@@ -646,7 +681,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div>
         <h2>Evidence over hype</h2>
         <p class="intro" id="research-intro">My research asks practical questions about AI in data systems and answers them with executable benchmarks: does the translated pipeline produce the same data, does the fix leave the tables correct, and when should an agent hand off to a person.</p>
-        <div class="pubs two" id="research-cards"><!-- gen:research-cards --><a class="pub" href="research/ieee.html"><img src="assets/covers/ieee.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Papers · Reviews · Membership</span><h3>IEEE</h3><p>Papers at three IEEE conferences, peer review for IEEE journals, and Senior Membership.</p><span class="more">Open →</span></div></a><a class="pub" href="research/iet-wiley.html"><img src="assets/covers/iet-wiley.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journal article · Reviews · Volunteering · Membership</span><h3>IET and Wiley</h3><p>A journal article in IET Software, peer review for a Wiley journal, volunteering for the IET Codes and Guidance team, and IET membership.</p><span class="more">Open →</span></div></a><a class="pub" href="research/springer.html"><img src="assets/covers/springer.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journal article</span><h3>Springer Nature</h3><p>An open-access article in Discover Artificial Intelligence on responsible credit line increase.</p><span class="more">Open →</span></div></a><a class="pub" href="research/open-source.html"><img src="assets/covers/open-source.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Tools · Benchmarks · Code</span><h3>Open source</h3><p>DataRanger, pipeverify and the benchmarks and research code behind the papers.</p><span class="more">Open →</span></div></a><!-- /gen:research-cards --></div>
+        <div class="pubs two" id="research-cards"><!-- gen:research-cards --><a class="pub" href="research/ieee.html"><img src="assets/covers/ieee.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Papers · Reviews · Membership</span><h3>IEEE</h3><p>Papers at three IEEE conferences, peer review for IEEE journals, and Senior Membership.</p><span class="more">Open the IEEE page →</span></div></a><a class="pub" href="research/iet-wiley.html"><img src="assets/covers/iet-wiley.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journal article · Reviews · Volunteering · Membership</span><h3>IET and Wiley</h3><p>A journal article in IET Software, peer review for a Wiley journal, volunteering for the IET Codes and Guidance team, and IET membership.</p><span class="more">Open the IET and Wiley page →</span></div></a><a class="pub" href="research/springer.html"><img src="assets/covers/springer.svg" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journal article</span><h3>Springer Nature</h3><p>An open-access article in Discover Artificial Intelligence on responsible credit line increase.</p><span class="more">Open the Springer Nature page →</span></div></a><a class="pub" href="research/open-source.html"><img src="assets/covers/open-source.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Tools · Benchmarks · Code</span><h3>Open source</h3><p>DataRanger, pipeverify and the benchmarks and research code behind the papers.</p><span class="more">Open the Open source page →</span></div></a><!-- /gen:research-cards --></div>
       </div>
     </div>
   </section>
@@ -697,7 +732,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <p class="block-label">Community</p>
       <div>
         <h2>Speaking, reviewing and judging</h2>
-        <div class="pubs two" id="community-tiles" style="margin-top:8px;"><!-- gen:community-tiles --><a class="pub" href="community/speaking.html"><img src="assets/covers/speaking.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Keynote · Talks · Workshops</span><h3>Speaking</h3><p>An invited keynote, conference talks, and earlier industry workshops.</p><span class="more">Open →</span></div></a><a class="pub" href="community/peer-review.html"><img src="assets/covers/peer-review.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journals · Conferences · Guidance</span><h3>Peer review</h3><p>Reviewing for IEEE and Wiley journals, a conference program committee, and an IET guidance document.</p><span class="more">Open →</span></div></a><a class="pub" href="community/judging.html"><img src="assets/covers/judging.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Hackathons · Mentoring</span><h3>Judging and mentoring</h3><p>Six hackathons judged, and mentoring for student builders.</p><span class="more">Open →</span></div></a><a class="pub" href="community/memberships.html"><img src="assets/covers/memberships.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">IEEE · IET · Registered design</span><h3>Memberships and recognition</h3><p>Professional bodies and a UK registered design.</p><span class="more">Open →</span></div></a><!-- /gen:community-tiles --></div>
+        <div class="pubs two" id="community-tiles" style="margin-top:8px;"><!-- gen:community-tiles --><a class="pub" href="community/speaking.html"><img src="assets/covers/speaking.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Keynote · Talks · Workshops</span><h3>Speaking</h3><p>An invited keynote, conference talks, and earlier industry workshops.</p><span class="more">Open the Speaking page →</span></div></a><a class="pub" href="community/peer-review.html"><img src="assets/covers/peer-review.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Journals · Conferences · Guidance</span><h3>Peer review</h3><p>Reviewing for IEEE and Wiley journals, a conference program committee, and an IET guidance document.</p><span class="more">Open the Peer review page →</span></div></a><a class="pub" href="community/judging.html"><img src="assets/covers/judging.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Hackathons · Mentoring</span><h3>Judging and mentoring</h3><p>Six hackathons judged, and mentoring for student builders.</p><span class="more">Open the Judging and mentoring page →</span></div></a><a class="pub" href="community/memberships.html"><img src="assets/covers/memberships.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">IEEE · IET · Registered design</span><h3>Memberships and recognition</h3><p>Professional bodies and a UK registered design.</p><span class="more">Open the Memberships and recognition page →</span></div></a><a class="pub" href="community/media.html"><img src="assets/covers/media.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Interviews · Coverage</span><h3>Media coverage and interviews</h3><p>Interviews and coverage of my work on AI agents and data engineering.</p><span class="more">See interviews and coverage →</span></div></a><!-- /gen:community-tiles --></div>
       </div>
     </div>
   </section>
@@ -707,7 +742,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <p class="block-label">Contact</p>
       <div>
         <h2>Talks, reviews and collaboration</h2>
-        <p class="intro">I'm open to speaking, reviewing and research collaboration on data engineering and AI agents.</p>
+        <p class="intro">I'm open to speaking, reviewing and research collaboration on data engineering and AI agents. Email is the best way to reach me: tell me the topic, the format and the date.</p>
+        <p class="sub-h">What do I speak about?</p>
+        <p class="intro">Making AI-driven data repair safe (DataRanger), checking data pipeline changes against the source (pipeverify), benchmarks for agents that repair pipelines (PipeMend), and governed retrieval over enterprise knowledge graphs. Conference talks, webinars and meetups, in person or virtual.</p>
         <ul class="contact-list">
           <li><span>Email</span><a href="mailto:akshay.sharma1088@gmail.com">akshay.sharma1088@gmail.com</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/akshay-sharma-1088" rel="me">linkedin.com/in/akshay-sharma-1088</a></li>

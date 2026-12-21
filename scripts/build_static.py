@@ -20,7 +20,7 @@ def tag_class(status):
         return "tag pub"
     if status == "Preprint":
         return "tag pre"
-    if status == "Accepted":
+    if status in ("Accepted", "Presented"):
         return "tag acc"
     if re.search("keynote|talk", status, re.I):
         return "tag inv"
@@ -218,7 +218,7 @@ def collection_tile(col, up=""):
     return (f'<a class="pub" href="{up}{col["section"]}/{e(col["slug"])}.html">'
             f'<img src="{e(cover_src(col["slug"], up))}" alt="" width="800" height="450" loading="lazy">'
             f'<div class="pub-body"><span class="kind">{e(col.get("kicker", ""))}</span><h3>{e(col["name"])}</h3>'
-            f'<p>{e(col.get("blurb", ""))}</p><span class="more">Open →</span></div></a>')
+            f'<p>{e(col.get("blurb", ""))}</p><span class="more">{e(col.get("more") or "Open the " + col["name"] + " page →")}</span></div></a>')
 
 
 def group_rows(group, d):

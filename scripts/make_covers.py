@@ -262,11 +262,25 @@ def iet_engx():
     return svg("#12355b", "".join(out))
 
 
+def media():
+    """Two voices in conversation."""
+    body = ('<rect x="130" y="80" width="330" height="170" rx="28" fill="#f4c95d"/>'
+            '<path d="M200 250 l-10 60 l70 -60 z" fill="#f4c95d"/>'
+            '<g fill="#3b2a12"><rect x="170" y="125" width="250" height="14" rx="7"/>'
+            '<rect x="170" y="160" width="190" height="14" rx="7" opacity=".75"/>'
+            '<rect x="170" y="195" width="120" height="14" rx="7" opacity=".75"/></g>'
+            '<rect x="350" y="210" width="320" height="150" rx="28" fill="#fbf7ec"/>'
+            '<path d="M600 360 l14 52 l-74 -52 z" fill="#fbf7ec"/>'
+            '<g fill="#5a3a1a"><rect x="390" y="250" width="240" height="14" rx="7" opacity=".7"/>'
+            '<rect x="390" y="285" width="170" height="14" rx="7" opacity=".7"/></g>')
+    return svg("#7a4b22", body)
+
+
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
           "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "iet-engx": iet_engx, "dzone": dzone,
           "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "springer": springer,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
-          "memberships": memberships, "open-source": open_source}
+          "memberships": memberships, "open-source": open_source, "media": media}
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

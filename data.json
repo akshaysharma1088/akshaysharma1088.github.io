@@ -3,6 +3,14 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "Interviewed for HackerNoon's Commit History series, on data governance, AI agents and engineering judgment"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "DataRanger 0.9.4 released: reads Postgres directly and can page PagerDuty, with every change from outside contributors"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.9.3 released, with seven outside contributors credited in the changelog"
     },
     {
@@ -161,8 +169,8 @@
     {
       "kind": "Conference",
       "name": "ISASF 2026",
-      "meta": "IEEE conference · Co-authored paper",
-      "status": "Accepted",
+      "meta": "IEEE conference · Sydney, Australia · November 19, 2026 · Co-authored paper",
+      "status": "Presented",
       "items": [
         {
           "title": "Risk-Aware Self-Healing Cloud Infrastructure Using Agentic AI and Policy-Based Remediation for Regulated Financial Systems",
@@ -176,8 +184,8 @@
     {
       "kind": "Conference",
       "name": "IIPEM 2026",
-      "meta": "IEEE conference · Co-authored paper",
-      "status": "Accepted",
+      "meta": "IEEE conference · Singapore · November 26, 2026 · Co-authored paper",
+      "status": "Presented",
       "items": [
         {
           "title": "Risk-Aware FinOps Optimization Using Machine Learning in Regulated Multi-Cloud Environments",
@@ -244,7 +252,7 @@
     {
       "name": "DataRanger",
       "repo": "akshaysharma1088/dataranger",
-      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, GitHub Action, MCP. OpenSSF Best Practices badge.",
+      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
       "pypi": "dataranger",
       "category": "tool"
@@ -1057,6 +1065,27 @@
             ]
           ],
           "tag": "Registered"
+        }
+      ]
+    },
+    {
+      "section": "community",
+      "slug": "media",
+      "name": "Media coverage and interviews",
+      "kicker": "Interviews · Coverage",
+      "more": "See interviews and coverage →",
+      "blurb": "Interviews and coverage of my work on AI agents and data engineering.",
+      "groups": [
+        {
+          "title": "Interviews",
+          "rows": [
+            {
+              "title": "Commit History: Akshay Sharma on Data Governance, AI Agents, and Why Judgment is the Future of Engineering",
+              "url": "https://hackernoon.com/commit-history-akshay-sharma-on-data-governance-ai-agents-and-why-judgment-is-the-future-of-engineering",
+              "tag": "Interview",
+              "meta": "HackerNoon · Commit History series · Dec 2026"
+            }
+          ]
         }
       ]
     },
