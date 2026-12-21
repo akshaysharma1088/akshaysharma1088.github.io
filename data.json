@@ -381,14 +381,9 @@
       "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "6 articles · #3 Top AI Writer, November 2026",
+      "meta": "5 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
-        {
-          "title": "Commit History: Akshay Sharma on Data Governance, AI Agents, and Why Judgment is the Future of Engineering",
-          "url": "https://hackernoon.com/commit-history-akshay-sharma-on-data-governance-ai-agents-and-why-judgment-is-the-future-of-engineering",
-          "note": "Dec 2026"
-        },
         {
           "title": "Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots",
           "url": "https://hackernoon.com/validating-teradata-to-snowflake-migrations-with-replayable-s3-snapshots",
