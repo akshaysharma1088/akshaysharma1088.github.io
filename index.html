@@ -528,19 +528,19 @@ section.block { border-top: 1px solid var(--rule); padding-block: 56px; }
 .bench code { display: block; font-family: var(--mono); font-size: 12px; color: var(--gold); margin-top: 10px; overflow-wrap: anywhere; }
 
 /* newsletter */
-.issues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 26px; }
 .issue { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .issue:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 6px 18px rgba(0, 0, 0, .06); color: inherit; }
-.issue img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--rule); }
+.issue img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid var(--rule); }
 .issue-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 18px; flex: 1; }
 .issue .kind { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .issue .kind b { font-weight: 500; color: var(--gold); }
-.issue h3 { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.22; margin: 0; text-wrap: balance; }
+.issue h3 { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.22; margin: 0; text-wrap: balance; }
 .issue p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .issue .more { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
-.issue.latest:only-child, .issues > .issue.latest:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .nl-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 18px; padding: 16px 20px; background: var(--gold-soft); border-radius: 12px; }
-.nl-cta p { margin: 0; font-size: 15.5px; color: var(--ink); }
+.nl-cta p { margin: 0; font-size: 15.5px; color: var(--ink); flex: 1 1 14em; }
+.nl-logo { height: 44px; width: auto; border-radius: 6px; display: block; }
 .nl-cta b { font-weight: 600; }
 @media (max-width: 640px) { .issues { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .issue { transition: none; } .issue:hover { transform: none; } }
@@ -750,13 +750,20 @@ dataranger demo</code></pre>
         <p class="intro">Every two weeks: one finding, the numbers behind it, and something a data team can do on Monday.</p>
         <div class="issues" id="posts">
           <a class="issue latest" href="https://akshaysharma10.substack.com/p/same-song-new-instrument">
+            <img src="assets/newsletter/same-song-new-instrument.webp" alt="" width="960" height="720" loading="lazy">
             <div class="issue-body"><span class="kind"><b>Latest issue</b> · Nov 2026</span><h3>Same Song, New Instrument</h3><p>What happened when I made AI agents prove every line of legacy ETL they translated</p><span class="more">Read the issue →</span></div>
           </a>
           <a class="issue" href="https://akshaysharma10.substack.com/p/your-data-monitors-will-approve-the">
+            <img src="assets/newsletter/your-data-monitors.webp" alt="" width="960" height="720" loading="lazy">
             <div class="issue-body"><span class="kind">Oct 2026</span><h3>Your Data Monitors Will Approve the Wrong Fix</h3><p>What I learned watching AI agents repair 64 broken data pipelines.</p><span class="more">Read the issue →</span></div>
+          </a>
+          <a class="issue" href="https://www.oreilly.com/radar/your-ai-agent-inherits-every-shortcut-in-your-data-platform/">
+            <img src="assets/newsletter/oreilly-radar-newsletter.webp" alt="" width="960" height="720" loading="lazy">
+            <div class="issue-body"><span class="kind">In O&#x27;Reilly Radar&#x27;s newsletter · Dec 2026</span><h3>Your AI Agent Inherits Every Shortcut in Your Data Platform</h3><p>Context is a data product now. The old discipline of trust boundaries is how you build it.</p><span class="more">Read the article →</span></div>
           </a>
         </div>
         <div class="nl-cta">
+          <img class="nl-logo" src="assets/newsletter/substack.png" alt="Substack" width="90" height="60" loading="lazy">
           <p><b>Get the next issue by email.</b> Free, and you can leave any time.</p>
           <a class="btn primary" href="https://akshaysharma10.substack.com">Subscribe on Substack</a>
         </div>
@@ -882,6 +889,7 @@ dataranger demo</code></pre>
       }));
       loadStats();
     }
+    if (d.newsletter) { NL = { covers: d.newsletter.covers || {}, featured: d.newsletter.featured || [] }; renderPosts(null); }
     if (d.experience) fill('xp', d.experience.map(function (x) {
       var li = el('li'); li.appendChild(el('time', null, x.when));
       var div = el('div'); div.appendChild(el('b', null, x.org));
@@ -918,19 +926,29 @@ dataranger demo</code></pre>
     });
   }
 
+  var NL = { covers: {}, featured: [] }, lastPosts = null;
+  function issueCard(cls, url, image, kindNodes, title, summary, more) {
+    var a = el('a', cls); a.href = url;
+    if (image) { var img = el('img'); img.src = image; img.alt = ''; img.loading = 'lazy'; img.onerror = function () { img.remove(); }; a.appendChild(img); }
+    var body = el('div', 'issue-body'); var kind = el('span', 'kind'); kindNodes.forEach(function (n) { kind.appendChild(n); });
+    body.appendChild(kind); body.appendChild(el('h3', null, title));
+    if (summary) body.appendChild(el('p', null, summary));
+    body.appendChild(el('span', 'more', more || 'Read the issue →')); a.appendChild(body); return a;
+  }
   function renderPosts(p) {
+    if (p) lastPosts = p; p = lastPosts;
     if (!p || !p.posts || !p.posts.length) return;
     var fmt = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
-    fill('posts', p.posts.slice(0, 3).map(function (x, i) {
-      var a = el('a', i === 0 ? 'issue latest' : 'issue'); a.href = x.url;
-      if (x.image) { var img = el('img'); img.src = x.image; img.alt = ''; img.loading = 'lazy'; img.onerror = function () { img.remove(); }; a.appendChild(img); }
-      var body = el('div', 'issue-body'); var kind = el('span', 'kind');
+    var text = function (t) { return document.createTextNode(t); };
+    var cards = p.posts.slice(0, 3).map(function (x, i) {
       var when = x.date ? fmt.format(new Date(x.date + 'T12:00:00Z')) : '';
-      if (i === 0) { kind.appendChild(el('b', null, 'Latest issue')); if (when) kind.appendChild(document.createTextNode(' · ' + when)); } else { kind.textContent = when; }
-      body.appendChild(kind); body.appendChild(el('h3', null, x.title));
-      if (x.summary) body.appendChild(el('p', null, x.summary));
-      body.appendChild(el('span', 'more', 'Read the issue →')); a.appendChild(body); return a;
-    }));
+      var kind = i === 0 ? [el('b', null, 'Latest issue')].concat(when ? [text(' · ' + when)] : []) : [text(when)];
+      return issueCard(i === 0 ? 'issue latest' : 'issue', x.url, NL.covers[x.url] || x.image, kind, x.title, x.summary);
+    });
+    (NL.featured || []).forEach(function (f) {
+      cards.push(issueCard('issue', f.url, f.image, [text(f.kind + (f.when ? ' · ' + f.when : ''))], f.title, f.summary, f.more));
+    });
+    fill('posts', cards.slice(0, 3));
   }
 
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) renderData(d); else loadStatsFromStatic(); }).catch(loadStatsFromStatic);
