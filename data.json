@@ -3,6 +3,18 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "DataRanger 0.10.0 released: reads BigQuery and Oracle, writes JUnit reports, sends Telegram alerts and runs as a Kestra flow, with most changes from outside contributors"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "pipeverify 0.5.0 released: reads SQLite, writes a self-contained HTML report and adds a GitLab CI example"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on AWS Builder Center: Permission is not proof: checking the data an AI agent changed on AWS"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.9.5 released: reads MySQL, MariaDB, SQLite and Excel, with all 13 changes from outside contributors"
     },
     {
@@ -260,7 +272,7 @@
     {
       "name": "DataRanger",
       "repo": "akshaysharma1088/dataranger",
-      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, MySQL, SQLite, GitHub Action, MCP. OpenSSF Best Practices badge.",
+      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, BigQuery, Oracle, MySQL, SQLite, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
       "pypi": "dataranger",
       "category": "tool"
@@ -268,7 +280,7 @@
     {
       "name": "pipeverify",
       "repo": "akshaysharma1088/pipeverify",
-      "summary": "Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt and Snowflake sources, MCP. OpenSSF Best Practices badge.",
+      "summary": "Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt, Snowflake and SQLite sources, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23542277",
       "pypi": "pipeverify",
       "category": "tool"
@@ -366,6 +378,23 @@
       "mark": "IET",
       "slug": "iet-engx",
       "blurb": "Why a data repair agent should fix only what the source can prove."
+    },
+    {
+      "kind": "Publication",
+      "name": "AWS Builder Center",
+      "url": "https://builder.aws.com/content/3O08y8rQeDVgTzWugE5UoTFWN2N/permission-is-not-proof-checking-the-data-an-ai-agent-changed-on-aws",
+      "meta": "1 article · AWS's community for builders",
+      "status": "Published",
+      "items": [
+        {
+          "title": "Permission is not proof: checking the data an AI agent changed on AWS",
+          "url": "https://builder.aws.com/content/3O08y8rQeDVgTzWugE5UoTFWN2N/permission-is-not-proof-checking-the-data-an-ai-agent-changed-on-aws",
+          "note": "Dec 2026"
+        }
+      ],
+      "mark": "AWS",
+      "slug": "aws-builder-center",
+      "blurb": "Why an agent's permission to change a table says nothing about whether the change was right."
     },
     {
       "kind": "Publication",

@@ -262,6 +262,21 @@ def iet_engx():
     return svg("#12355b", "".join(out))
 
 
+def aws_builder_center():
+    """A key that opens the table, and one cell in it that is still wrong."""
+    out = []
+    for r in range(4):
+        for c in range(5):
+            x, y = 300 + c * 84, 86 + r * 72
+            wrong = (r, c) == (2, 3)
+            out.append(f'<rect x="{x}" y="{y}" width="70" height="56" rx="10" fill="{"#f4c95d" if wrong else "#ffffff"}" '
+                       f'opacity="{1 if wrong else 0.18 + 0.03 * ((r + c) % 3):.2f}"/>')
+    out.append('<circle cx="150" cy="225" r="54" fill="none" stroke="#9bd3b4" stroke-width="16"/>')
+    out.append('<path d="M204 225 h70 m-22 0 v30 m-26 -30 v22" fill="none" stroke="#9bd3b4" stroke-width="16" '
+               'stroke-linecap="round" stroke-linejoin="round"/>')
+    return svg("#1f2a44", "".join(out))
+
+
 def media():
     """Two voices in conversation."""
     body = ('<rect x="130" y="80" width="330" height="170" rx="28" fill="#f4c95d"/>'
@@ -277,7 +292,7 @@ def media():
 
 
 COVERS = {"salesforce-engineering": salesforce_engineering, "hackernoon": hackernoon, "snowflake": snowflake,
-          "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "iet-engx": iet_engx, "dzone": dzone,
+          "dev-genius": dev_genius, "medium": medium, "dev-community": dev_community, "iet-engx": iet_engx, "aws-builder-center": aws_builder_center, "dzone": dzone,
           "newsletter": newsletter, "ieee": ieee, "iet-wiley": iet_wiley, "springer": springer,
           "preprints": preprints, "speaking": speaking, "peer-review": peer_review, "judging": judging,
           "memberships": memberships, "open-source": open_source, "media": media}
