@@ -825,25 +825,53 @@
       "when": "2026 to now",
       "org": "Salesforce",
       "role": "Lead Member of Technical Staff",
-      "note": "Customer Data Graphs"
+      "note": "Customer Data Graphs",
+      "logos": [
+        {
+          "src": "assets/logos/companies/salesforce.png",
+          "alt": "Salesforce"
+        }
+      ]
     },
     {
       "when": "2025 to 2026",
       "org": "Capital One",
       "role": "Principal Data Engineer",
-      "note": "Domain-driven medallion data architecture"
+      "note": "Domain-driven medallion data architecture",
+      "logos": [
+        {
+          "src": "assets/logos/companies/capital-one.png",
+          "alt": "Capital One"
+        }
+      ]
     },
     {
       "when": "Until 2025",
       "org": "Discover Financial Services",
       "role": "Principal Data Engineer",
-      "note": "Credit risk and fraud data platforms"
+      "note": "Credit risk and fraud data platforms",
+      "logos": [
+        {
+          "src": "assets/logos/companies/discover.png",
+          "alt": "Discover"
+        }
+      ]
     },
     {
       "when": "Earlier",
       "org": "Tata Consultancy Services and Wipro",
       "role": "",
-      "note": "Data engineering across financial services, retail and healthcare"
+      "note": "Data engineering across financial services, retail and healthcare",
+      "logos": [
+        {
+          "src": "assets/logos/companies/tcs.png",
+          "alt": "Tata Consultancy Services"
+        },
+        {
+          "src": "assets/logos/companies/wipro.png",
+          "alt": "Wipro"
+        }
+      ]
     }
   ],
   "skills": [

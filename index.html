@@ -529,7 +529,10 @@ section.block { border-top: 1px solid var(--rule); padding-block: 56px; }
 
 /* experience */
 .xp { list-style: none; margin: 0; padding: 0; }
-.xp li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 20px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.xp li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 20px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.xp time { align-self: start; }
+.xp-logos { display: flex; align-items: center; gap: 14px; }
+.xp-logos img { height: 30px; width: auto; max-width: 110px; object-fit: contain; display: block; }
 .xp time { font-family: var(--mono); font-size: 13px; color: var(--ink-2); padding-top: 3px; font-variant-numeric: tabular-nums; }
 .xp b { font-weight: 600; }
 .xp span { color: var(--ink-2); }
@@ -558,6 +561,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   body { font-size: 16px; }
   nav ul { gap: 14px; font-size: 14px; }
   .xp li { grid-template-columns: 1fr; gap: 2px; }
+  .xp-logos { margin-top: 8px; }
+  .xp-logos img { height: 24px; }
   .items li { grid-template-columns: 1fr; }
   .contact-list li { grid-template-columns: 1fr; gap: 2px; }
 }
@@ -707,7 +712,7 @@ dataranger demo</code></pre>
         <h2>15 years of production pipelines</h2>
         <p class="intro">Batch and streaming platforms, lakehouses, legacy ETL modernization and machine learning pipelines, in industries where wrong data has real consequences.</p>
         <ul class="xp" id="xp">
-          <li><time>2026 to now</time><div><b>Salesforce</b> · Lead Member of Technical Staff<br><span>Customer Data Graphs</span></div></li>
+          <li><time>2026 to now</time><div><b>Salesforce</b> · Lead Member of Technical Staff<br><span>Customer Data Graphs</span></div><span class="xp-logos"><img src="assets/logos/companies/salesforce.png" alt="Salesforce" loading="lazy"></span></li>
           <li><time>2025 to 2026</time><div><b>Capital One</b> · Principal Data Engineer<br><span>Domain-driven medallion data architecture</span></div></li>
           <li><time>Until 2025</time><div><b>Discover Financial Services</b> · Principal Data Engineer<br><span>Credit risk and fraud data platforms</span></div></li>
           <li><time>Earlier</time><div><b>Tata Consultancy Services and Wipro</b><br><span>Data engineering across financial services, retail and healthcare</span></div></li>
@@ -861,7 +866,18 @@ dataranger demo</code></pre>
       var div = el('div'); div.appendChild(el('b', null, x.org));
       if (x.role) div.appendChild(document.createTextNode(' · ' + x.role));
       if (x.note) { div.appendChild(el('br')); div.appendChild(el('span', null, x.note)); }
-      li.appendChild(div); return li;
+      li.appendChild(div);
+      var logos = (x.logos || []).filter(function (l) { return l && l.src; });
+      if (logos.length) {
+        var box = el('span', 'xp-logos');
+        logos.forEach(function (l) {
+          var img = el('img'); img.src = l.src; img.alt = l.alt || ''; img.loading = 'lazy';
+          img.onerror = function () { img.remove(); if (!box.children.length) box.remove(); };
+          box.appendChild(img);
+        });
+        li.appendChild(box);
+      }
+      return li;
     }));
     if (d.skills) fill('skills', d.skills.map(function (s) { return el('span', 'tag', s); }));
   }
