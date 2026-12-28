@@ -1198,5 +1198,22 @@
         }
       ]
     }
-  ]
+  ],
+  "newsletter": {
+    "covers": {
+      "https://akshaysharma10.substack.com/p/same-song-new-instrument": "assets/newsletter/same-song-new-instrument.webp",
+      "https://akshaysharma10.substack.com/p/your-data-monitors-will-approve-the": "assets/newsletter/your-data-monitors.webp"
+    },
+    "featured": [
+      {
+        "kind": "In O'Reilly Radar's newsletter",
+        "when": "Dec 2026",
+        "title": "Your AI Agent Inherits Every Shortcut in Your Data Platform",
+        "url": "https://www.oreilly.com/radar/your-ai-agent-inherits-every-shortcut-in-your-data-platform/",
+        "summary": "Context is a data product now. The old discipline of trust boundaries is how you build it.",
+        "image": "assets/newsletter/oreilly-radar-newsletter.webp",
+        "more": "Read the article →"
+      }
+    ]
+  }
 }

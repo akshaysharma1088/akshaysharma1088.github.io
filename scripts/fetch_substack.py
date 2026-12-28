@@ -47,7 +47,12 @@ def main():
         summary = clean(item.findtext("description"))
         if len(summary) > 180:
             summary = summary[:177].rsplit(" ", 1)[0] + "..."
-        posts.append({"title": title, "url": link, "date": date, "summary": summary})
+        post = {"title": title, "url": link, "date": date, "summary": summary}
+        cover = item.find("enclosure")
+        image = (cover.get("url") or "").strip() if cover is not None else ""
+        if image.startswith("https://") and (cover.get("type") or "image/").startswith("image/"):
+            post["image"] = image
+        posts.append(post)
         if len(posts) >= KEEP:
             break
 
