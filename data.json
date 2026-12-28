@@ -3,6 +3,10 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "Published on HackerNoon: The Two-Row Test That Fooled Me"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.10.0 released: reads BigQuery and Oracle, writes JUnit reports, sends Telegram alerts and runs as a Kestra flow, with most changes from outside contributors"
     },
     {
@@ -420,9 +424,14 @@
       "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "5 articles · #3 Top AI Writer, November 2026",
+      "meta": "6 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
+        {
+          "title": "The Two-Row Test That Fooled Me",
+          "url": "https://hackernoon.com/the-two-row-test-that-fooled-me",
+          "note": "Dec 2026"
+        },
         {
           "title": "Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots",
           "url": "https://hackernoon.com/validating-teradata-to-snowflake-migrations-with-replayable-s3-snapshots",
