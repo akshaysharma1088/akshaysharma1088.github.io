@@ -7,6 +7,10 @@
     },
     {
       "date": "Dec 2026",
+      "text": "Published on IET EngX Community Insights: Five questions to ask before you let an AI agent change your data"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.10.0 released: reads BigQuery and Oracle, writes JUnit reports, sends Telegram alerts and runs as a Kestra flow, with most changes from outside contributors"
     },
     {
@@ -371,9 +375,14 @@
       "kind": "Publication",
       "name": "IET EngX Community Insights",
       "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
-      "meta": "1 article · The IET's EngX community",
+      "meta": "2 articles · The IET's EngX community",
       "status": "Published",
       "items": [
+        {
+          "title": "Five questions to ask before you let an AI agent change your data",
+          "url": "https://engx.theiet.org/b/blogs/posts/five-questions-to-ask-before-you-let-an-ai-agent-change-your-data",
+          "note": "Dec 2026"
+        },
         {
           "title": "I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.",
           "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
@@ -382,7 +391,7 @@
       ],
       "mark": "IET",
       "slug": "iet-engx",
-      "blurb": "Why a data repair agent should fix only what the source can prove.",
+      "blurb": "Why a data repair agent should fix only what the source can prove, and five questions to ask before one changes your data.",
       "logo": "assets/logos/iet.png"
     },
     {
