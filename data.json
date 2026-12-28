@@ -360,7 +360,8 @@
       ],
       "mark": "OR",
       "slug": "oreilly-radar",
-      "blurb": "Bronze, Silver and Gold as trust boundaries for the data an AI agent uses as context."
+      "blurb": "Bronze, Silver and Gold as trust boundaries for the data an AI agent uses as context.",
+      "logo": "assets/logos/oreilly-radar.png"
     },
     {
       "kind": "Publication",
@@ -377,7 +378,8 @@
       ],
       "mark": "IET",
       "slug": "iet-engx",
-      "blurb": "Why a data repair agent should fix only what the source can prove."
+      "blurb": "Why a data repair agent should fix only what the source can prove.",
+      "logo": "assets/logos/iet.png"
     },
     {
       "kind": "Publication",
