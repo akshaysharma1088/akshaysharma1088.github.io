@@ -528,22 +528,16 @@ section.block { border-top: 1px solid var(--rule); padding-block: 56px; }
 .bench code { display: block; font-family: var(--mono); font-size: 12px; color: var(--gold); margin-top: 10px; overflow-wrap: anywhere; }
 
 /* newsletter */
-.issues { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 26px; }
-.issue { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.issue:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 6px 18px rgba(0, 0, 0, .06); color: inherit; }
-.issue img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid var(--rule); }
-.issue-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 18px; flex: 1; }
-.issue .kind { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-.issue .kind b { font-weight: 500; color: var(--gold); }
-.issue h3 { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.22; margin: 0; text-wrap: balance; }
-.issue p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.issue .more { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
-.nl-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 18px; padding: 16px 20px; background: var(--gold-soft); border-radius: 12px; }
-.nl-cta p { margin: 0; font-size: 15.5px; color: var(--ink); flex: 1 1 14em; }
-.nl-logo { height: 44px; width: auto; border-radius: 6px; display: block; }
-.nl-cta b { font-weight: 600; }
-@media (max-width: 640px) { .issues { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .issue { transition: none; } .issue:hover { transform: none; } }
+.nl-front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; text-decoration: none; margin-top: 26px; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.nl-front:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 6px 18px rgba(0, 0, 0, .06); color: inherit; }
+.nl-front img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; }
+.nl-front-body { display: flex; flex-direction: column; gap: 10px; padding: 26px 28px 22px; }
+.nl-front .kind { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.nl-front h3 { font-family: var(--display); font-weight: 500; font-size: 26px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.nl-front p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.nl-front .more { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+@media (max-width: 640px) { .nl-front { grid-template-columns: 1fr; } .nl-front img { min-height: 0; aspect-ratio: 16 / 9; } }
+@media (prefers-reduced-motion: reduce) { .nl-front { transition: none; } .nl-front:hover { transform: none; } }
 /* experience */
 .xp { list-style: none; margin: 0; padding: 0; }
 .xp li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 20px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--rule); }
@@ -748,25 +742,8 @@ dataranger demo</code></pre>
       <div>
         <h2>A newsletter on AI agents that keep data correct</h2>
         <p class="intro">Every two weeks: one finding, the numbers behind it, and something a data team can do on Monday.</p>
-        <div class="issues" id="posts">
-          <a class="issue latest" href="https://akshaysharma10.substack.com/p/same-song-new-instrument">
-            <img src="assets/newsletter/same-song-new-instrument.webp" alt="" width="960" height="720" loading="lazy">
-            <div class="issue-body"><span class="kind"><b>Latest issue</b> · Nov 2026</span><h3>Same Song, New Instrument</h3><p>What happened when I made AI agents prove every line of legacy ETL they translated</p><span class="more">Read the issue →</span></div>
-          </a>
-          <a class="issue" href="https://akshaysharma10.substack.com/p/your-data-monitors-will-approve-the">
-            <img src="assets/newsletter/your-data-monitors.webp" alt="" width="960" height="720" loading="lazy">
-            <div class="issue-body"><span class="kind">Oct 2026</span><h3>Your Data Monitors Will Approve the Wrong Fix</h3><p>What I learned watching AI agents repair 64 broken data pipelines.</p><span class="more">Read the issue →</span></div>
-          </a>
-          <a class="issue" href="https://www.oreilly.com/radar/your-ai-agent-inherits-every-shortcut-in-your-data-platform/">
-            <img src="assets/newsletter/oreilly-radar-newsletter.webp" alt="" width="960" height="720" loading="lazy">
-            <div class="issue-body"><span class="kind">In O&#x27;Reilly Radar&#x27;s newsletter · Dec 2026</span><h3>Your AI Agent Inherits Every Shortcut in Your Data Platform</h3><p>Context is a data product now. The old discipline of trust boundaries is how you build it.</p><span class="more">Read the article →</span></div>
-          </a>
-        </div>
-        <div class="nl-cta">
-          <img class="nl-logo" src="assets/newsletter/substack.png" alt="Substack" width="90" height="60" loading="lazy">
-          <p><b>Get the next issue by email.</b> Free, and you can leave any time.</p>
-          <a class="btn primary" href="https://akshaysharma10.substack.com">Subscribe on Substack</a>
-        </div>
+        <div id="newsletter-front"><!-- gen:newsletter-front --><a class="nl-front" href="writing/newsletter.html"><img src="assets/covers/newsletter.webp" alt="Substack" width="800" height="450" loading="lazy"><div class="nl-front-body"><span class="kind">Substack newsletter · 2 issues and 1 feature</span><h3>AI agents that keep data correct</h3><p>One finding on AI agents that keep data correct, the numbers behind it, and something a data team can do on Monday.</p><span class="more">See the issues →</span></div></a><!-- /gen:newsletter-front --></div>
+        <div class="actions"><a class="btn primary" href="https://akshaysharma10.substack.com">Subscribe on Substack</a></div>
         <p class="sub-h">Articles by publication</p>
         <div class="pubs" id="outlet-cards"><!-- gen:outlet-cards --><a class="pub" href="writing/oreilly-radar.html"><img src="assets/covers/oreilly-radar.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>O&#x27;Reilly Radar</h3><p>Bronze, Silver and Gold as trust boundaries for the data an AI agent uses as context.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/iet-engx.html"><img src="assets/covers/iet-engx.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">2 articles</span><h3>IET EngX Community Insights</h3><p>Why a data repair agent should fix only what the source can prove, and five questions to ask before one changes your data.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/aws-builder-center.html"><img src="assets/covers/aws-builder-center.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>AWS Builder Center</h3><p>Why an agent&#x27;s permission to change a table says nothing about whether the change was right.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/salesforce-engineering.html"><img src="assets/covers/salesforce-engineering.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>Salesforce Engineering Blog</h3><p>Lessons from building AI context for customer data at Salesforce.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/hackernoon.html"><img src="assets/covers/hackernoon.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">6 articles</span><h3>HackerNoon</h3><p>Benchmarks and field notes on AI agents, data contracts and pipelines.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/snowflake.html"><img src="assets/covers/snowflake.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">4 articles</span><h3>Snowflake Builders Blog</h3><p>Building trustworthy AI and data systems on Snowflake.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/dev-genius.html"><img src="assets/covers/dev-genius.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">3 articles</span><h3>Dev Genius</h3><p>Practical Snowflake and data platform engineering.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/medium.html"><img src="assets/covers/medium.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">1 article</span><h3>Medium</h3><p>Domain-driven architecture for financial data systems.</p><span class="more">See all articles →</span></div></a><a class="pub" href="writing/dev-community.html"><img src="assets/covers/dev-community.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">3 articles</span><h3>DEV Community</h3><p>Hands-on builds: DataRanger tutorial, Snowflake Cortex AI and Streamlit.</p><span class="more">See all articles →</span></div></a><a class="pub" href="https://dzone.com/users/5620337/akshaysharma1088.html"><img src="assets/covers/dzone.webp" alt="" width="800" height="450" loading="lazy"><div class="pub-body"><span class="kind">Author profile</span><h3>DZone</h3><p>Articles on data engineering, on my DZone author profile.</p><span class="more">Open the profile ↗</span></div></a><!-- /gen:outlet-cards --></div>
         <p class="all-writing"><a class="btn" href="writing/">See all writing →</a></p>
@@ -889,7 +866,6 @@ dataranger demo</code></pre>
       }));
       loadStats();
     }
-    if (d.newsletter) { NL = { covers: d.newsletter.covers || {}, featured: d.newsletter.featured || [] }; renderPosts(null); }
     if (d.experience) fill('xp', d.experience.map(function (x) {
       var li = el('li'); li.appendChild(el('time', null, x.when));
       var div = el('div'); div.appendChild(el('b', null, x.org));
@@ -926,33 +902,7 @@ dataranger demo</code></pre>
     });
   }
 
-  var NL = { covers: {}, featured: [] }, lastPosts = null;
-  function issueCard(cls, url, image, kindNodes, title, summary, more) {
-    var a = el('a', cls); a.href = url;
-    if (image) { var img = el('img'); img.src = image; img.alt = ''; img.loading = 'lazy'; img.onerror = function () { img.remove(); }; a.appendChild(img); }
-    var body = el('div', 'issue-body'); var kind = el('span', 'kind'); kindNodes.forEach(function (n) { kind.appendChild(n); });
-    body.appendChild(kind); body.appendChild(el('h3', null, title));
-    if (summary) body.appendChild(el('p', null, summary));
-    body.appendChild(el('span', 'more', more || 'Read the issue →')); a.appendChild(body); return a;
-  }
-  function renderPosts(p) {
-    if (p) lastPosts = p; p = lastPosts;
-    if (!p || !p.posts || !p.posts.length) return;
-    var fmt = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
-    var text = function (t) { return document.createTextNode(t); };
-    var cards = p.posts.slice(0, 3).map(function (x, i) {
-      var when = x.date ? fmt.format(new Date(x.date + 'T12:00:00Z')) : '';
-      var kind = i === 0 ? [el('b', null, 'Latest issue')].concat(when ? [text(' · ' + when)] : []) : [text(when)];
-      return issueCard(i === 0 ? 'issue latest' : 'issue', x.url, NL.covers[x.url] || x.image, kind, x.title, x.summary);
-    });
-    (NL.featured || []).forEach(function (f) {
-      cards.push(issueCard('issue', f.url, f.image, [text(f.kind + (f.when ? ' · ' + f.when : ''))], f.title, f.summary, f.more));
-    });
-    fill('posts', cards.slice(0, 3));
-  }
-
   fetch('data.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) renderData(d); else loadStatsFromStatic(); }).catch(loadStatsFromStatic);
-  fetch('posts.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(renderPosts).catch(function () {});
 
   // If data.json can't load, still add stats to the static cards.
   function loadStatsFromStatic() {

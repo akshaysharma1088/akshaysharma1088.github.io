@@ -92,14 +92,80 @@ def tile(c, up=""):
     if c.get("external"):
         href, kind, more = c["url"], "Author profile", "Open the profile ↗"
     else:
-        href, kind, more = f'{up}writing/{c["slug"]}.html', count(c), "See all articles →"
+        href, kind, more = f'{up}writing/{c["slug"]}.html', c.get("count_label") or count(c), c.get("more_label", "See all articles →")
     return (f'<a class="pub" href="{e(href)}"><img src="{e(cover)}" alt="" width="800" height="450" loading="lazy">'
             f'<div class="pub-body"><span class="kind">{e(kind)}</span><h3>{e(c["name"])}</h3>'
             f'<p>{e(c.get("blurb", c.get("meta", "")))}</p><span class="more">{more}</span></div></a>')
 
 
 NEWSLETTER = {"slug": "newsletter", "name": "Substack newsletter", "url": "https://akshaysharma10.substack.com",
-              "external": True, "blurb": "Every two weeks: one finding on AI agents that keep data correct."}
+              "count_label": "Newsletter", "more_label": "See the issues →",
+              "blurb": "One finding on AI agents that keep data correct, the numbers behind it, and something a data team can do on Monday."}
+MONTH_NAMES = {v: k for k, v in MONTHS.items()}
+
+
+def issues(d):
+    """Newsletter issues from posts.json plus the features in data.json, oldest first."""
+    nl = d.get("newsletter", {})
+    try:
+        posts = json.loads((ROOT / "posts.json").read_text(encoding="utf-8")).get("posts", [])
+    except (OSError, ValueError):
+        posts = []
+    out = []
+    for p in posts:
+        m = re.match(r"(\d{4})-(\d{2})", p.get("date", ""))
+        key = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+        out.append({"key": key, "kind": f"{MONTH_NAMES[key[1]]} {key[0]}" if m else "", "title": p["title"], "url": p["url"],
+                    "summary": p.get("summary", ""), "image": nl.get("covers", {}).get(p["url"]) or p.get("image", ""),
+                    "more": "Read the issue →"})
+    for f in nl.get("featured", []):
+        out.append({"key": when(f.get("when")), "kind": f'{f.get("when", "")} · {f["kind"]}'.strip(" ·"), "title": f["title"],
+                    "url": f["url"], "summary": f.get("summary", ""), "image": f.get("image", ""),
+                    "more": f.get("more", "Read the article →")})
+    return sorted(out, key=lambda i: i["key"])
+
+
+def issue_count(d):
+    own = sum(1 for i in issues(d) if i["more"].startswith("Read the issue"))
+    extra = len(issues(d)) - own
+    label = f'{own} issue{"" if own == 1 else "s"}'
+    return label + (f' and {extra} feature{"" if extra == 1 else "s"}' if extra else "")
+
+
+def issue_card(i, up=""):
+    src = i["image"] if i["image"].startswith("http") else up + i["image"]
+    img = f'<img src="{e(src)}" alt="" width="960" height="720" loading="lazy">' if i["image"] else ""
+    return (f'<a class="issue" href="{e(i["url"])}">{img}<div class="issue-body"><span class="kind">{e(i["kind"])}</span>'
+            f'<h3>{e(i["title"])}</h3><p>{e(i["summary"])}</p><span class="more">{e(i["more"])}</span></div></a>')
+
+
+def newsletter_front(d):
+    return (f'<a class="nl-front" href="writing/newsletter.html"><img src="{e(cover_src("newsletter"))}" alt="Substack" width="800" '
+            f'height="450" loading="lazy"><div class="nl-front-body"><span class="kind">Substack newsletter · {issue_count(d)}</span>'
+            f'<h3>AI agents that keep data correct</h3><p>{e(NEWSLETTER["blurb"])}</p>'
+            f'<span class="more">See the issues →</span></div></a>')
+
+
+def write_newsletter(d, cards):
+    items = issues(d)
+    body = f"""<p class="crumb"><a href="../">Home</a> / <a href="./">Writing</a> / Newsletter</p>
+<section class="pub-hero">
+  <div>
+    <p class="eyebrow">{issue_count(d)}</p>
+    <h1>A newsletter on AI agents that keep data correct</h1>
+    <p class="lede">{e(NEWSLETTER["blurb"])}</p>
+    <a class="btn primary" href="{e(NEWSLETTER["url"])}">Subscribe on Substack ↗</a>
+  </div>
+  <img src="{e(cover_src("newsletter", "../"))}" alt="Substack" width="800" height="450">
+</section>
+<p class="sub-h">Issues, oldest first</p>
+<div class="issues">{"".join(issue_card(i, "../") for i in items)}</div>
+<p class="sub-h">More writing</p>
+<div class="pubs">{"".join(tile(o, "../") for o in cards)}</div>"""
+    (ROOT / "writing" / "newsletter.html").write_text(
+        page("Newsletter | Akshay Sharma", "Issues of Akshay Sharma's Substack newsletter on AI agents that keep data correct.",
+             "writing/newsletter.html", body), encoding="utf-8")
+    return ["writing/newsletter.html"]
 
 
 def page(title, description, path, body, current="writing"):
@@ -341,6 +407,7 @@ def main():
         "research-cards": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "research"),
         "outlet-cards": "".join(tile(c) for c in d["outlet_cards"]),
         "community-tiles": "".join(collection_tile(c) for c in d["collections"] if c["section"] == "community"),
+        "newsletter-front": newsletter_front(d),
     }
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     for name, body in blocks.items():
@@ -349,7 +416,7 @@ def main():
             raise SystemExit(f"marker gen:{name} not found in index.html")
         home = pattern.sub(lambda m: m.group(1) + body + m.group(2), home)
     (ROOT / "index.html").write_text(home, encoding="utf-8")
-    made = write_pages(d["outlet_cards"]) + write_collections(d)
+    made = write_pages(d["outlet_cards"]) + write_newsletter(d, d["outlet_cards"]) + write_collections(d)
     print(f"index.html and {len(made)} pages (writing/, research/, community/) updated from data.json")
 
 
