@@ -3,6 +3,14 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "Published on HackerNoon: The Two-Row Test That Fooled Me"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on IET EngX Community Insights: Five questions to ask before you let an AI agent change your data"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.10.0 released: reads BigQuery and Oracle, writes JUnit reports, sends Telegram alerts and runs as a Kestra flow, with most changes from outside contributors"
     },
     {
@@ -367,9 +375,14 @@
       "kind": "Publication",
       "name": "IET EngX Community Insights",
       "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
-      "meta": "1 article · The IET's EngX community",
+      "meta": "2 articles · The IET's EngX community",
       "status": "Published",
       "items": [
+        {
+          "title": "Five questions to ask before you let an AI agent change your data",
+          "url": "https://engx.theiet.org/b/blogs/posts/five-questions-to-ask-before-you-let-an-ai-agent-change-your-data",
+          "note": "Dec 2026"
+        },
         {
           "title": "I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.",
           "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
@@ -378,7 +391,7 @@
       ],
       "mark": "IET",
       "slug": "iet-engx",
-      "blurb": "Why a data repair agent should fix only what the source can prove.",
+      "blurb": "Why a data repair agent should fix only what the source can prove, and five questions to ask before one changes your data.",
       "logo": "assets/logos/iet.png"
     },
     {
@@ -420,9 +433,14 @@
       "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "5 articles · #3 Top AI Writer, November 2026",
+      "meta": "6 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
+        {
+          "title": "The Two-Row Test That Fooled Me",
+          "url": "https://hackernoon.com/the-two-row-test-that-fooled-me",
+          "note": "Dec 2026"
+        },
         {
           "title": "Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots",
           "url": "https://hackernoon.com/validating-teradata-to-snowflake-migrations-with-replayable-s3-snapshots",
@@ -807,25 +825,53 @@
       "when": "2026 to now",
       "org": "Salesforce",
       "role": "Lead Member of Technical Staff",
-      "note": "Customer Data Graphs"
+      "note": "Customer Data Graphs",
+      "logos": [
+        {
+          "src": "assets/logos/companies/salesforce.png",
+          "alt": "Salesforce"
+        }
+      ]
     },
     {
       "when": "2025 to 2026",
       "org": "Capital One",
       "role": "Principal Data Engineer",
-      "note": "Domain-driven medallion data architecture"
+      "note": "Domain-driven medallion data architecture",
+      "logos": [
+        {
+          "src": "assets/logos/companies/capital-one.png",
+          "alt": "Capital One"
+        }
+      ]
     },
     {
       "when": "Until 2025",
       "org": "Discover Financial Services",
       "role": "Principal Data Engineer",
-      "note": "Credit risk and fraud data platforms"
+      "note": "Credit risk and fraud data platforms",
+      "logos": [
+        {
+          "src": "assets/logos/companies/discover.png",
+          "alt": "Discover"
+        }
+      ]
     },
     {
       "when": "Earlier",
       "org": "Tata Consultancy Services and Wipro",
       "role": "",
-      "note": "Data engineering across financial services, retail and healthcare"
+      "note": "Data engineering across financial services, retail and healthcare",
+      "logos": [
+        {
+          "src": "assets/logos/companies/tcs.png",
+          "alt": "Tata Consultancy Services"
+        },
+        {
+          "src": "assets/logos/companies/wipro.png",
+          "alt": "Wipro"
+        }
+      ]
     }
   ],
   "skills": [
