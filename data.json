@@ -3,6 +3,22 @@
   "runlog": [
     {
       "date": "Dec 2026",
+      "text": "DataRanger 0.10.0 released: reads BigQuery and Oracle, and reports a newest day that never loaded"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "pipeverify 0.5.0 released: HTML reports, SQLite sources and a JUnit output for the GitHub Action"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on HackerNoon: The Two-Row Test That Fooled Me"
+    },
+    {
+      "date": "Dec 2026",
+      "text": "Published on IET EngX: Five questions to ask before you let an AI agent change your data"
+    },
+    {
+      "date": "Dec 2026",
       "text": "DataRanger 0.9.5 released: reads MySQL, MariaDB, SQLite and Excel, with all 13 changes from outside contributors"
     },
     {
@@ -260,7 +276,7 @@
     {
       "name": "DataRanger",
       "repo": "akshaysharma1088/dataranger",
-      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, MySQL, SQLite, GitHub Action, MCP. OpenSSF Best Practices badge.",
+      "summary": "Data repair agent that applies only the fixes it can prove against the source, and sends the rest to a person. On Snowflake a proven fix is written to a clone and checked there first. dbt, DuckDB, Postgres, MySQL, SQLite, BigQuery, Oracle, GitHub Action, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23787418",
       "pypi": "dataranger",
       "category": "tool"
@@ -268,7 +284,7 @@
     {
       "name": "pipeverify",
       "repo": "akshaysharma1088/pipeverify",
-      "summary": "Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt and Snowflake sources, MCP. OpenSSF Best Practices badge.",
+      "summary": "Checks a pipeline change before it merges and returns pass, review or block. CLI, GitHub Action, dbt, Snowflake and SQLite sources, MCP. OpenSSF Best Practices badge.",
       "doi": "10.5281/zenodo.23542277",
       "pypi": "pipeverify",
       "category": "tool"
@@ -354,9 +370,14 @@
       "kind": "Publication",
       "name": "IET EngX Community Insights",
       "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
-      "meta": "1 article · The IET's EngX community",
+      "meta": "2 articles · The IET's EngX community",
       "status": "Published",
       "items": [
+        {
+          "title": "Five questions to ask before you let an AI agent change your data",
+          "url": "https://engx.theiet.org/b/blogs/posts/five-questions-to-ask-before-you-let-an-ai-agent-change-your-data",
+          "note": "Dec 2026"
+        },
         {
           "title": "I Built an AI Agent to Fix Bad Data. Its Best Feature Is Knowing When to Stop.",
           "url": "https://engx.theiet.org/b/blogs/posts/i-built-an-ai-agent-to-fix-bad-data-its-best-feature-is-knowing-when-to-stop",
@@ -365,7 +386,7 @@
       ],
       "mark": "IET",
       "slug": "iet-engx",
-      "blurb": "Why a data repair agent should fix only what the source can prove."
+      "blurb": "Why a data repair agent should fix only what the source can prove, and what to ask before an agent changes data."
     },
     {
       "kind": "Publication",
@@ -389,9 +410,14 @@
       "kind": "Publication",
       "name": "HackerNoon",
       "url": "https://hackernoon.com/about/akshaysharma10",
-      "meta": "5 articles · #3 Top AI Writer, November 2026",
+      "meta": "6 articles · #3 Top AI Writer, November 2026",
       "status": "Top writer",
       "items": [
+        {
+          "title": "The Two-Row Test That Fooled Me",
+          "url": "https://hackernoon.com/the-two-row-test-that-fooled-me",
+          "note": "Dec 2026"
+        },
         {
           "title": "Validating Teradata-to-Snowflake Migrations With Replayable S3 Snapshots",
           "url": "https://hackernoon.com/validating-teradata-to-snowflake-migrations-with-replayable-s3-snapshots",
